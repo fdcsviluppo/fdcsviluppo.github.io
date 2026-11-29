@@ -1,0 +1,779 @@
+import React, { useState } from "react";
+import {
+  Smartphone,
+  Monitor,
+  Download,
+  ShieldCheck,
+  Coffee,
+  CheckCircle2,
+  HelpCircle,
+  Scale,
+  Sparkles,
+  ExternalLink,
+  AlertTriangle,
+  FileText,
+  CloudSun,
+  Image as ImageIcon,
+  ChevronDown,
+  ChevronUp,
+  X,
+  Sun,
+  Moon,
+} from "lucide-react";
+import { SITE_CONFIG, APPS_CATALOG } from "./data/apps";
+
+export default function App() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [openFaq, setOpenFaq] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [darkMode, setDarkMode] = useState(true);
+
+  const hasWindowsApps = APPS_CATALOG.some((app) => app.category === "windows");
+
+  const filteredApps =
+    selectedCategory === "all"
+      ? APPS_CATALOG
+      : APPS_CATALOG.filter((app) => app.category === selectedCategory);
+
+  const installSteps = [
+    {
+      title: "1. Scarica il file APK",
+      desc: "Premi il pulsante 'Scarica APK' dell'app che ti interessa. Il browser scaricherà il pacchetto di installazione direttamente sul tuo telefono Android.",
+    },
+    {
+      title: "2. Autorizza l'installazione da origini sconosciute",
+      desc: "Apri il file scaricato dalla tendina delle notifiche o dall'app 'File / Download'. Se Android mostra un avviso di sicurezza, tocca 'Impostazioni' e attiva 'Consenti da questa fonte' per il browser.",
+    },
+    {
+      title: "3. Completa l'installazione e aggiorna in futuro",
+      desc: "Conferma premendo 'Installa'. Quando uscirà una nuova versione, l'app ti avviserà automaticamente e potrai installarla sopra quella esistente senza perdere i tuoi dati.",
+    },
+  ];
+
+  const getFallbackIcon = (id) => {
+    if (id.includes("meteo")) {
+      return <CloudSun className={`w-7 h-7 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />;
+    }
+    if (id.includes("scanner")) {
+      return <FileText className={`w-7 h-7 ${darkMode ? "text-emerald-400" : "text-emerald-700"}`} />;
+    }
+    return <Smartphone className={`w-7 h-7 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />;
+  };
+
+  return (
+    <div
+      className={`min-h-screen font-sans transition-colors ${
+        darkMode
+          ? "bg-slate-950 text-slate-100 selection:bg-sky-500/30"
+          : "bg-slate-50 text-slate-900 selection:bg-sky-200"
+      }`}
+    >
+      {/* NAVBAR */}
+      <header
+        className={`sticky top-0 z-40 border-b backdrop-blur-md ${
+          darkMode
+            ? "border-slate-800 bg-slate-950/90"
+            : "border-slate-200 bg-white/95"
+        }`}
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <a href="#" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center text-white font-extrabold shadow-sm">
+              FDC
+            </span>
+            <span>{SITE_CONFIG.brandName}</span>
+          </a>
+
+          <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a
+              href="#applicazioni"
+              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
+            >
+              Applicazioni
+            </a>
+            <a
+              href="#come-installare"
+              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
+            >
+              Come installare
+            </a>
+            <a
+              href="#note-legali"
+              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
+            >
+              Note Legali &amp; Privacy
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setDarkMode((prev) => !prev)}
+              aria-label={darkMode ? "Passa al tema chiaro" : "Passa al tema scuro"}
+              title={darkMode ? "Passa al tema chiaro" : "Passa al tema scuro"}
+              className={`p-2 rounded-xl border transition ${
+                darkMode
+                  ? "bg-slate-900 border-slate-700 text-amber-300 hover:bg-slate-800"
+                  : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200"
+              }`}
+            >
+              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <a
+              href="#supporta-progetto"
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition ${
+                darkMode
+                  ? "bg-amber-500/15 text-amber-200 border-amber-500/35 hover:bg-amber-500/25"
+                  : "bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200"
+              }`}
+            >
+              <Coffee className="w-4 h-4" />
+              <span>Supporta il progetto</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="contenuto-principale">
+        {/* HERO SECTION */}
+        <section
+          className={`relative overflow-hidden border-b ${
+            darkMode ? "border-slate-800" : "border-slate-200 bg-white"
+          }`}
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+            <div
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-medium mb-6 ${
+                darkMode
+                  ? "bg-slate-900 border-slate-800 text-sky-300"
+                  : "bg-sky-50 border-sky-200 text-sky-900"
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Progetti hobbistici • 100% Gratuiti • Zero Pubblicità</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
+              Strumenti pratici per il quotidiano, creati per passione.
+            </h1>
+
+            <p
+              className={`mt-5 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed ${
+                darkMode ? "text-slate-300" : "text-slate-700"
+              }`}
+            >
+              {SITE_CONFIG.tagline} Scarica direttamente le ultime versioni di{" "}
+              <strong>FDC Meteo Hub</strong> e <strong>FDC Scanner</strong>, scopri le funzionalità e
+              ricevi notifiche quando esce un nuovo aggiornamento.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href="#applicazioni"
+                className="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold transition shadow-sm"
+              >
+                Esplora le App
+              </a>
+              <a
+                href="#come-installare"
+                className={`px-6 py-3 rounded-xl border font-semibold transition ${
+                  darkMode
+                    ? "bg-slate-900 hover:bg-slate-800 text-slate-100 border-slate-700"
+                    : "bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-300"
+                }`}
+              >
+                Guida all&apos;installazione APK
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* SEZIONE APPLICAZIONI */}
+        <section id="applicazioni" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold">Le mie Applicazioni</h2>
+              <p className={`mt-1 text-sm sm:text-base ${darkMode ? "text-slate-300" : "text-slate-700"}`}>
+                Sviluppate a titolo amatoriale, senza tracciamento e con aggiornamenti diretti.
+              </p>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Filtra applicazioni per piattaforma"
+              className={`inline-flex p-1 rounded-xl border self-start ${
+                darkMode ? "bg-slate-900 border-slate-800" : "bg-slate-100 border-slate-300"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+                  selectedCategory === "all"
+                    ? darkMode
+                      ? "bg-sky-600 text-white"
+                      : "bg-slate-900 text-white"
+                    : darkMode
+                    ? "text-slate-300 hover:text-white"
+                    : "text-slate-700 hover:text-slate-950"
+                }`}
+              >
+                Tutte ({APPS_CATALOG.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory("android")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+                  selectedCategory === "android"
+                    ? darkMode
+                      ? "bg-sky-600 text-white"
+                      : "bg-slate-900 text-white"
+                    : darkMode
+                    ? "text-slate-300 hover:text-white"
+                    : "text-slate-700 hover:text-slate-950"
+                }`}
+              >
+                <Smartphone className="w-4 h-4" />
+                Android
+              </button>
+              {hasWindowsApps ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("windows")}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+                    selectedCategory === "windows"
+                      ? darkMode
+                        ? "bg-sky-600 text-white"
+                        : "bg-slate-900 text-white"
+                      : darkMode
+                      ? "text-slate-300 hover:text-white"
+                      : "text-slate-700 hover:text-slate-950"
+                  }`}
+                >
+                  <Monitor className="w-4 h-4" />
+                  PC Windows
+                </button>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium ${
+                    darkMode ? "text-slate-400" : "text-slate-500"
+                  }`}
+                >
+                  <Monitor className="w-4 h-4" />
+                  PC (In arrivo)
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* GRIGLIA SCHEDE APP */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredApps.map((app) => (
+              <article
+                key={app.id}
+                className={`rounded-2xl border p-6 flex flex-col justify-between transition ${
+                  darkMode
+                    ? "bg-slate-900 border-slate-800 hover:border-slate-700"
+                    : "bg-white border-slate-200 hover:border-slate-300 shadow-xs"
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5">
+                      <div
+                        className={`w-14 h-14 rounded-2xl border overflow-hidden flex items-center justify-center shrink-0 ${
+                          darkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200"
+                        }`}
+                      >
+                        {app.iconUrl ? (
+                          <img
+                            src={app.iconUrl}
+                            alt={app.iconAlt || `Icona di ${app.name}`}
+                            onClick={() =>
+                              setLightboxImage({
+                                src: app.iconUrl,
+                                alt: app.iconAlt || `Icona di ${app.name}`,
+                              })
+                            }
+                            className="w-full h-full object-cover cursor-pointer hover:scale-105 transition duration-200"
+                          />
+                        ) : (
+                          getFallbackIcon(app.id)
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold">{app.name}</h3>
+                        <div
+                          className={`flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm ${
+                            darkMode ? "text-slate-300" : "text-slate-600"
+                          }`}
+                        >
+                          <span
+                            className={`px-2 py-0.5 rounded-md border font-semibold ${
+                              darkMode
+                                ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                                : "bg-emerald-100 text-emerald-900 border-emerald-300"
+                            }`}
+                          >
+                            {app.status}
+                          </span>
+                          <span>v{app.version}</span>
+                          <span>•</span>
+                          <span>{app.platformLabel}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p
+                    className={`mt-4 text-sm sm:text-base leading-relaxed ${
+                      darkMode ? "text-slate-200" : "text-slate-700"
+                    }`}
+                  >
+                    {app.shortDescription}
+                  </p>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {app.features.map((feat, idx) => (
+                      <li
+                        key={idx}
+                        className={`flex items-start gap-2.5 text-sm leading-relaxed ${
+                          darkMode ? "text-slate-200" : "text-slate-800"
+                        }`}
+                      >
+                        <CheckCircle2
+                          className={`w-4 h-4 shrink-0 mt-1 ${
+                            darkMode ? "text-sky-400" : "text-sky-700"
+                          }`}
+                        />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* ANTEPRIMA SCREENSHOT */}
+                  {app.screenshots && app.screenshots.length > 0 ? (
+                    <div className="mt-5">
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {app.screenshots.map((shot, idx) => {
+                          const src = typeof shot === "string" ? shot : shot.src;
+                          const alt =
+                            typeof shot === "string"
+                              ? `${app.name} - Schermata ${idx + 1}`
+                              : shot.alt;
+                          return (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setLightboxImage({ src, alt })}
+                              className={`group relative rounded-xl border overflow-hidden aspect-[9/19] ${
+                                darkMode
+                                  ? "border-slate-700 bg-slate-950"
+                                  : "border-slate-300 bg-slate-100"
+                              }`}
+                              title="Clicca per ingrandire"
+                            >
+                              <img
+                                src={src}
+                                alt={alt}
+                                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-200"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p
+                        className={`mt-2 text-xs text-center ${
+                          darkMode ? "text-slate-300" : "text-slate-600"
+                        }`}
+                      >
+                        Clicca su una schermata per ingrandirla
+                      </p>
+                    </div>
+                  ) : (
+                    <div
+                      className={`mt-5 rounded-xl border border-dashed p-3.5 flex items-center gap-3 text-xs sm:text-sm ${
+                        darkMode
+                          ? "border-slate-700 bg-slate-950/50 text-slate-300"
+                          : "border-slate-300 bg-slate-50 text-slate-600"
+                      }`}
+                    >
+                      <ImageIcon className="w-4 h-4 shrink-0" />
+                      <span>Anteprime schermate disponibili a breve</span>
+                    </div>
+                  )}
+
+                  {app.legalNote && (
+                    <p
+                      className={`mt-4 text-xs sm:text-sm border rounded-xl p-3.5 leading-relaxed ${
+                        darkMode
+                          ? "text-slate-300 bg-slate-950/70 border-slate-800"
+                          : "text-slate-700 bg-slate-50 border-slate-200"
+                      }`}
+                    >
+                      {app.legalNote}
+                    </p>
+                  )}
+                </div>
+
+                <div
+                  className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
+                    darkMode ? "border-slate-800" : "border-slate-200"
+                  }`}
+                >
+                  <div className={`text-xs sm:text-sm ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                    <div>Aggiornata: {app.updatedAt}</div>
+                    <div>Dimensione: {app.size}</div>
+                  </div>
+
+                  <a
+                    href={app.downloadUrl}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Scarica APK</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* GUIDA INSTALLAZIONE APK */}
+        <section
+          id="come-installare"
+          className={`border-t ${
+            darkMode ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-100/80"
+          }`}
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+            <div
+              className={`flex items-center gap-2 text-sm font-semibold mb-2 ${
+                darkMode ? "text-sky-400" : "text-sky-800"
+              }`}
+            >
+              <HelpCircle className="w-4 h-4" />
+              <span>Guida rapida</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold">
+              Come installare un file APK su Android
+            </h2>
+            <p
+              className={`mt-1.5 text-sm sm:text-base max-w-2xl leading-relaxed ${
+                darkMode ? "text-slate-300" : "text-slate-700"
+              }`}
+            >
+              Poiché queste app sono progetti hobbistici non pubblicati sul Google Play Store,
+              Android richiede una semplice conferma manuale la prima volta.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {installSteps.map((step, index) => (
+                <div
+                  key={index}
+                  className={`rounded-2xl border p-5 ${
+                    darkMode ? "bg-slate-900 border-slate-800" : "bg-white border-slate-200"
+                  }`}
+                >
+                  <h3 className="font-bold text-base">{step.title}</h3>
+                  <p
+                    className={`mt-2 text-sm leading-relaxed ${
+                      darkMode ? "text-slate-300" : "text-slate-700"
+                    }`}
+                  >
+                    {step.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* BOX SOSTEGNO / DONAZIONE VOLONTARIA */}
+        <section id="supporta-progetto" className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+          <div
+            className={`rounded-2xl border p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+              darkMode
+                ? "bg-gradient-to-r from-amber-500/10 via-slate-900 to-sky-500/10 border-amber-500/30"
+                : "bg-amber-50/90 border-amber-200"
+            }`}
+          >
+            <div className="max-w-2xl">
+              <div
+                className={`inline-flex items-center gap-2 font-semibold text-sm mb-1.5 ${
+                  darkMode ? "text-amber-300" : "text-amber-900"
+                }`}
+              >
+                <Coffee className="w-4 h-4" />
+                <span>Supporta il progetto</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold">
+                Ti è tornata utile una delle mie app?
+              </h2>
+              <p
+                className={`mt-2 text-sm sm:text-base leading-relaxed ${
+                  darkMode ? "text-slate-200" : "text-slate-800"
+                }`}
+              >
+                Tutte le applicazioni su <strong>{SITE_CONFIG.brandName}</strong> sono sviluppate nel
+                tempo libero, completamente gratuite e prive di pubblicità. Se vuoi offrire un
+                caffè simbolico per sostenere lo sviluppo di nuove funzioni, puoi farlo su{" "}
+                <strong>Ko-fi</strong> oppure tramite <strong>PayPal.me</strong>.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {SITE_CONFIG.kofiUrl && (
+                <a
+                  href={SITE_CONFIG.kofiUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition shadow-xs"
+                >
+                  <Coffee className="w-4 h-4" />
+                  <span>Supporta su Ko-fi</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+
+              {SITE_CONFIG.donateUrl && (
+                <a
+                  href={SITE_CONFIG.donateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-xs"
+                >
+                  <Coffee className="w-4 h-4" />
+                  <span>Dona con PayPal</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* NOTE LEGALI, DISCLAIMER & PRIVACY */}
+        <section
+          id="note-legali"
+          className={`border-t ${
+            darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
+          }`}
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+            <div
+              className={`flex items-center gap-2 text-sm font-semibold mb-2 ${
+                darkMode ? "text-sky-400" : "text-sky-800"
+              }`}
+            >
+              <Scale className="w-4 h-4" />
+              <span>Trasparenza e tutele</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold">Note Legali, Disclaimer e Privacy</h2>
+
+            <div className="mt-6 space-y-3">
+              <div
+                className={`rounded-xl border overflow-hidden ${
+                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === 0}
+                  onClick={() => setOpenFaq(openFaq === 0 ? -1 : 0)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <AlertTriangle
+                      className={`w-4 h-4 shrink-0 ${
+                        darkMode ? "text-amber-400" : "text-amber-700"
+                      }`}
+                    />
+                    <span>
+                      1. Distribuzione amatoriale &quot;Così com&apos;è&quot; (As-Is) ed esclusione di responsabilità
+                    </span>
+                  </span>
+                  {openFaq === 0 ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                </button>
+                {openFaq === 0 && (
+                  <div
+                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                      darkMode
+                        ? "text-slate-300 border-slate-800"
+                        : "text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    <p>
+                      Tutti i software e le applicazioni presenti su questo sito sono progetti
+                      amatoriali sviluppati a titolo personale e hobbistico, distribuiti
+                      gratuitamente <strong>&quot;così come sono&quot; (AS-IS)</strong>, senza alcuna
+                      garanzia esplicita o implicita di continuità del servizio, assenza di bug o
+                      idoneità a scopi specifici.
+                    </p>
+                    <p>
+                      L&apos;autore non potrà in alcun caso essere ritenuto responsabile per eventuali
+                      danni diretti o indiretti, perdite di dati, malfunzionamenti o decisioni
+                      assunte dall&apos;utente sulla base delle informazioni o degli strumenti forniti.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div
+                className={`rounded-xl border overflow-hidden ${
+                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === 1}
+                  onClick={() => setOpenFaq(openFaq === 1 ? -1 : 1)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <CloudSun
+                      className={`w-4 h-4 shrink-0 ${
+                        darkMode ? "text-sky-400" : "text-sky-700"
+                      }`}
+                    />
+                    <span>2. Avvertenze specifiche per FDC Meteo Hub e dati meteorologici</span>
+                  </span>
+                  {openFaq === 1 ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                </button>
+                {openFaq === 1 && (
+                  <div
+                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                      darkMode
+                        ? "text-slate-300 border-slate-800"
+                        : "text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    <p>
+                      <strong>FDC Meteo Hub</strong> aggrega e visualizza dati provenienti da servizi
+                      e modelli meteorologici esterni pubblici (tra cui Open-Meteo e i flussi
+                      informativi del Dipartimento della Protezione Civile) sui quali l&apos;autore non
+                      esercita alcun controllo.
+                    </p>
+                    <p>
+                      Le previsioni, i modelli e gli indicatori di criticità hanno valore
+                      esclusivamente consultivo e <strong>non sostituiscono in alcun modo i bollettini
+                      ufficiali</strong> emanati dalle autorità competenti (Protezione Civile,
+                      Aeronautica Militare, ARPA regionali). Non utilizzare l&apos;app per pianificare
+                      attività critiche per la sicurezza personale, la navigazione o la protezione di
+                      beni.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div
+                className={`rounded-xl border overflow-hidden ${
+                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === 2}
+                  onClick={() => setOpenFaq(openFaq === 2 ? -1 : 2)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <ShieldCheck
+                      className={`w-4 h-4 shrink-0 ${
+                        darkMode ? "text-emerald-400" : "text-emerald-700"
+                      }`}
+                    />
+                    <span>3. Privacy dei documenti (FDC Scanner) e Cookie Policy del sito</span>
+                  </span>
+                  {openFaq === 2 ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                </button>
+                {openFaq === 2 && (
+                  <div
+                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                      darkMode
+                        ? "text-slate-300 border-slate-800"
+                        : "text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    <p>
+                      <strong>Elaborazione locale su FDC Scanner:</strong> tutte le operazioni di
+                      acquisizione fotografica, ritaglio prospettico, riconoscimento testo (OCR) e
+                      generazione dei file PDF/immagini avvengono esclusivamente in locale sul
+                      dispositivo dell&apos;utente. Nessun documento viene inviato a server esterni o
+                      raccolto dall&apos;autore. Il backup dei file salvati resta a cura dell&apos;utente.
+                    </p>
+                    <p>
+                      <strong>Privacy del sito web:</strong> questo sito è una vetrina statica che non
+                      utilizza cookie di profilazione, non integra traccianti pubblicitari e non
+                      raccoglie dati personali dei visitatori.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* FOOTER */}
+      <footer
+        className={`border-t py-8 text-xs sm:text-sm ${
+          darkMode
+            ? "border-slate-800 bg-slate-950 text-slate-300"
+            : "border-slate-200 bg-slate-100 text-slate-700"
+        }`}
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <p>
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName} — Progetto amatoriale indipendente.
+          </p>
+          <p>Nessun cookie di profilazione • Nessuna pubblicità</p>
+        </div>
+      </footer>
+
+      {/* LIGHTBOX INGRANDIMENTO SCREENSHOT */}
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.alt}
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl p-3.5 shadow-2xl text-slate-100"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white flex items-center justify-center shadow-lg"
+              aria-label="Chiudi anteprima"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.alt}
+              className="w-full max-h-[80vh] object-contain rounded-xl"
+            />
+            <p className="mt-2.5 text-center text-xs sm:text-sm text-slate-300">{lightboxImage.alt}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

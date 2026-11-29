@@ -3,7 +3,7 @@
   "version": "1.3.0",
   "versionCode": 4,
   "releaseDate": "2026-11-28",
-  "downloadUrl": "https://github.com/TUO_UTENTE/fdc-scanner/releases/latest",
+  "downloadUrl": "https://github.com/fdcsviluppo/fdc-releases/releases/download/scanner-v1.3.0/FDC_Scanner_V1_3.apk",
   "changelog": [
     "Ritaglio prospettico automatico ad alta risoluzione",
     "Esportazione PDF multi-pagina, JPG e PNG senza compressione",

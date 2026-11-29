@@ -19,6 +19,10 @@ import {
   X,
   Sun,
   Moon,
+  Mail,
+  MessageSquarePlus,
+  Copy,
+  Check,
 } from "lucide-react";
 import { SITE_CONFIG, APPS_CATALOG } from "./data/apps";
 
@@ -27,6 +31,7 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(0);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [darkMode, setDarkMode] = useState(true);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const hasWindowsApps = APPS_CATALOG.some((app) => app.category === "windows");
 
@@ -34,6 +39,17 @@ export default function App() {
     selectedCategory === "all"
       ? APPS_CATALOG
       : APPS_CATALOG.filter((app) => app.category === selectedCategory);
+
+  const handleCopyEmail = async () => {
+    if (!SITE_CONFIG.contactEmail) return;
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.contactEmail);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   const installSteps = [
     {
@@ -96,6 +112,12 @@ export default function App() {
               className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
             >
               Come installare
+            </a>
+            <a
+              href="#contatti"
+              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
+            >
+              Segnalazioni
             </a>
             <a
               href="#note-legali"
@@ -487,6 +509,94 @@ export default function App() {
                   </p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SEGNALAZIONI, CONSIGLI E CONTATTI */}
+        <section
+          id="contatti"
+          className={`border-t ${
+            darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
+          }`}
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+            <div
+              className={`rounded-2xl border p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
+                darkMode
+                  ? "bg-slate-900 border-slate-800"
+                  : "bg-slate-50 border-slate-200 shadow-xs"
+              }`}
+            >
+              <div className="max-w-2xl">
+                <div
+                  className={`inline-flex items-center gap-2 text-sm font-semibold mb-1.5 ${
+                    darkMode ? "text-sky-400" : "text-sky-800"
+                  }`}
+                >
+                  <MessageSquarePlus className="w-4 h-4" />
+                  <span>Segnalazioni e consigli</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold">
+                  Hai trovato un bug o hai un suggerimento?
+                </h2>
+                <p
+                  className={`mt-2 text-sm sm:text-base leading-relaxed ${
+                    darkMode ? "text-slate-300" : "text-slate-700"
+                  }`}
+                >
+                  Scrivimi direttamente per segnalare malfunzionamenti, proporre nuove funzionalità o
+                  condividere idee per migliorare le app. Per aiutarmi a risolvere più in fretta,
+                  indica nell&apos;email il <strong>nome dell&apos;app</strong>, la{" "}
+                  <strong>versione</strong> e il <strong>modello/versione di Android</strong>.
+                </p>
+                {SITE_CONFIG.contactEmail && (
+                  <p
+                    className={`mt-3 text-xs sm:text-sm font-medium ${
+                      darkMode ? "text-slate-300" : "text-slate-700"
+                    }`}
+                  >
+                    Indirizzo diretto:{" "}
+                    <span className="font-mono font-semibold">{SITE_CONFIG.contactEmail}</span>
+                  </p>
+                )}
+              </div>
+
+              {SITE_CONFIG.contactEmail && (
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    href={`mailto:${encodeURIComponent(
+                      SITE_CONFIG.contactEmail
+                    )}?subject=${encodeURIComponent("Segnalazione / Consiglio - FDC Sviluppo")}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Invia segnalazione</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border font-semibold text-sm transition ${
+                      darkMode
+                        ? "bg-slate-800 hover:bg-slate-700 text-slate-100 border-slate-700"
+                        : "bg-white hover:bg-slate-100 text-slate-900 border-slate-300"
+                    }`}
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-4 h-4 text-emerald-400" />
+                        <span>Copiata!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Copia email</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </section>

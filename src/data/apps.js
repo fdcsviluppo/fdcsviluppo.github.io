@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   tagline: "Utility amatoriali per Android e PC, gratuite, leggere e senza pubblicità.",
   donateUrl: "https://paypal.me/fdcsviluppo",
   kofiUrl: "https://ko-fi.com/fdcsviluppo",
-  githubProfile: "https://github.com/TUO_UTENTE",
+  githubProfile: "https://github.com/fdcsviluppo",
   contactEmail: "fildek83@gmail.com",
 };
 
@@ -15,7 +15,7 @@ export const APPS_CATALOG = [
     iconAlt: "Icona di FDC Meteo Hub",
     category: "android", // In futuro useremo anche "windows" per la sezione PC
     status: "Disponibile",
-    version: "1.0.0",
+    version: "1.1.0",
     updatedAt: "Novembre 2026",
     size: "~18 MB",
     platformLabel: "Android (APK)",
@@ -41,7 +41,8 @@ export const APPS_CATALOG = [
         alt: "FDC Meteo Hub: previsioni dei prossimi giorni, avviso Protezione Civile e consigli di guida",
       },
     ],
-    downloadUrl: "#download-meteo",
+    downloadUrl:
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v1.0.0/FDC_Meteo_Hub_V1.1.apk",
     versionJsonUrl: "./versions/meteo-hub.json",
     legalNote:
       "I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
@@ -79,7 +80,8 @@ export const APPS_CATALOG = [
         alt: "FDC Scanner: archivio locale dei documenti PDF salvati con ricerca, anteprima e condivisione",
       },
     ],
-    downloadUrl: "#download-scanner",
+    downloadUrl:
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/scanner-v1.3.0/FDC_Scanner_V1_3.apk",
     versionJsonUrl: "./versions/scanner.json",
     legalNote:
       "Tutta l'elaborazione delle immagini, l'OCR e la generazione dei PDF avvengono esclusivamente in locale sul tuo dispositivo. Nessun file viene raccolto o trasmesso.",

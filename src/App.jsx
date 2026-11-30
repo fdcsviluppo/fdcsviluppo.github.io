@@ -53,24 +53,27 @@ export default function App() {
 
   const installSteps = [
     {
-      title: "1. Scarica il file APK",
-      desc: "Premi il pulsante 'Scarica APK' dell'app che ti interessa. Il browser scaricherà il pacchetto di installazione direttamente sul tuo telefono Android.",
+      title: "1. Scarica il file di installazione",
+      desc: "Premi il pulsante 'Scarica APK' per le app Android oppure 'Scarica EXE' per l'eseguibile Windows. Il browser scaricherà il file direttamente sul tuo dispositivo.",
     },
     {
-      title: "2. Autorizza l'installazione da origini sconosciute",
-      desc: "Apri il file scaricato dalla tendina delle notifiche o dall'app 'File / Download'. Se Android mostra un avviso di sicurezza, tocca 'Impostazioni' e attiva 'Consenti da questa fonte' per il browser.",
+      title: "2. Autorizza l'avvio o l'installazione",
+      desc: "Su Android apri il file APK e, se richiesto, consenti l'installazione da questa fonte. Su Windows, per un eseguibile non firmato SmartScreen potrebbe mostrare un avviso: puoi procedere se ti fidi della fonte.",
     },
     {
-      title: "3. Completa l'installazione e aggiorna in futuro",
-      desc: "Conferma premendo 'Installa'. Quando uscirà una nuova versione, l'app ti avviserà automaticamente e potrai installarla sopra quella esistente senza perdere i tuoi dati.",
+      title: "3. Completa l'uso e aggiorna in futuro",
+      desc: "Su Android conferma 'Installa' (gli aggiornamenti si installano sopra la versione esistente senza perdere i dati); su Windows l'eseguibile è pronto all'uso o nella system tray.",
     },
   ];
 
-  const getFallbackIcon = (id) => {
-    if (id.includes("meteo")) {
+  const getFallbackIcon = (app) => {
+    if (app.category === "windows" || app.id.includes("awake")) {
+      return <Monitor className={`w-7 h-7 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />;
+    }
+    if (app.id.includes("meteo")) {
       return <CloudSun className={`w-7 h-7 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />;
     }
-    if (id.includes("scanner")) {
+    if (app.id.includes("scanner")) {
       return <FileText className={`w-7 h-7 ${darkMode ? "text-emerald-400" : "text-emerald-700"}`} />;
     }
     return <Smartphone className={`w-7 h-7 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />;
@@ -186,8 +189,9 @@ export default function App() {
               }`}
             >
               {SITE_CONFIG.tagline} Scarica direttamente le ultime versioni di{" "}
-              <strong>FDC Meteo Hub</strong> e <strong>FDC Scanner</strong>, scopri le funzionalità e
-              ricevi notifiche quando esce un nuovo aggiornamento.
+              <strong>FDC Meteo Hub</strong>, <strong>FDC Scanner</strong> e{" "}
+              <strong>FDC Awake</strong>, scopri le funzionalità e resta aggiornato sulle nuove
+              uscite.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -205,7 +209,7 @@ export default function App() {
                     : "bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-300"
                 }`}
               >
-                Guida all&apos;installazione APK
+                Guida all&apos;installazione
               </a>
             </div>
           </div>
@@ -292,178 +296,185 @@ export default function App() {
 
           {/* GRIGLIA SCHEDE APP */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredApps.map((app) => (
-              <article
-                key={app.id}
-                className={`rounded-2xl border p-6 flex flex-col justify-between transition ${
-                  darkMode
-                    ? "bg-slate-900 border-slate-800 hover:border-slate-700"
-                    : "bg-white border-slate-200 hover:border-slate-300 shadow-xs"
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3.5">
-                      <div
-                        className={`w-14 h-14 rounded-2xl border overflow-hidden flex items-center justify-center shrink-0 ${
-                          darkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200"
-                        }`}
-                      >
-                        {app.iconUrl ? (
-                          <img
-                            src={app.iconUrl}
-                            alt={app.iconAlt || `Icona di ${app.name}`}
-                            onClick={() =>
-                              setLightboxImage({
-                                src: app.iconUrl,
-                                alt: app.iconAlt || `Icona di ${app.name}`,
-                              })
-                            }
-                            className="w-full h-full object-cover cursor-pointer hover:scale-105 transition duration-200"
-                          />
-                        ) : (
-                          getFallbackIcon(app.id)
-                        )}
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold">{app.name}</h3>
+            {filteredApps.map((app) => {
+              const isWindowsApp = app.category === "windows";
+              return (
+                <article
+                  key={app.id}
+                  className={`rounded-2xl border p-6 flex flex-col justify-between transition ${
+                    darkMode
+                      ? "bg-slate-900 border-slate-800 hover:border-slate-700"
+                      : "bg-white border-slate-200 hover:border-slate-300 shadow-xs"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
                         <div
-                          className={`flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm ${
-                            darkMode ? "text-slate-300" : "text-slate-600"
+                          className={`w-14 h-14 rounded-2xl border overflow-hidden flex items-center justify-center shrink-0 ${
+                            darkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200"
                           }`}
                         >
-                          <span
-                            className={`px-2 py-0.5 rounded-md border font-semibold ${
-                              darkMode
-                                ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-                                : "bg-emerald-100 text-emerald-900 border-emerald-300"
+                          {app.iconUrl ? (
+                            <img
+                              src={app.iconUrl}
+                              alt={app.iconAlt || `Icona di ${app.name}`}
+                              onClick={() =>
+                                setLightboxImage({
+                                  src: app.iconUrl,
+                                  alt: app.iconAlt || `Icona di ${app.name}`,
+                                })
+                              }
+                              className="w-full h-full object-cover cursor-pointer hover:scale-105 transition duration-200"
+                            />
+                          ) : (
+                            getFallbackIcon(app)
+                          )}
+                        </div>
+                        <div>
+                          <h3 className="text-xl font-bold">{app.name}</h3>
+                          <div
+                            className={`flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm ${
+                              darkMode ? "text-slate-300" : "text-slate-600"
                             }`}
                           >
-                            {app.status}
-                          </span>
-                          <span>v{app.version}</span>
-                          <span>•</span>
-                          <span>{app.platformLabel}</span>
+                            <span
+                              className={`px-2 py-0.5 rounded-md border font-semibold ${
+                                darkMode
+                                  ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                                  : "bg-emerald-100 text-emerald-900 border-emerald-300"
+                              }`}
+                            >
+                              {app.status}
+                            </span>
+                            <span>v{app.version}</span>
+                            <span>•</span>
+                            <span>{app.platformLabel}</span>
+                          </div>
                         </div>
                       </div>
                     </div>
+
+                    <p
+                      className={`mt-4 text-sm sm:text-base leading-relaxed ${
+                        darkMode ? "text-slate-200" : "text-slate-700"
+                      }`}
+                    >
+                      {app.shortDescription}
+                    </p>
+
+                    <ul className="mt-5 space-y-2.5">
+                      {app.features.map((feat, idx) => (
+                        <li
+                          key={idx}
+                          className={`flex items-start gap-2.5 text-sm leading-relaxed ${
+                            darkMode ? "text-slate-200" : "text-slate-800"
+                          }`}
+                        >
+                          <CheckCircle2
+                            className={`w-4 h-4 shrink-0 mt-1 ${
+                              darkMode ? "text-sky-400" : "text-sky-700"
+                            }`}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* ANTEPRIMA SCREENSHOT */}
+                    {app.screenshots && app.screenshots.length > 0 ? (
+                      <div className="mt-5">
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {app.screenshots.map((shot, idx) => {
+                            const src = typeof shot === "string" ? shot : shot.src;
+                            const alt =
+                              typeof shot === "string"
+                                ? `${app.name} - Schermata ${idx + 1}`
+                                : shot.alt;
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => setLightboxImage({ src, alt })}
+                                className={`group relative rounded-xl border overflow-hidden ${
+                                  isWindowsApp ? "aspect-[4/3] p-1" : "aspect-[9/19]"
+                                } ${
+                                  darkMode
+                                    ? "border-slate-700 bg-slate-950"
+                                    : "border-slate-300 bg-slate-100"
+                                }`}
+                                title="Clicca per ingrandire"
+                              >
+                                <img
+                                  src={src}
+                                  alt={alt}
+                                  className={`w-full h-full group-hover:scale-[1.03] transition duration-200 ${
+                                    isWindowsApp ? "object-contain" : "object-cover object-top"
+                                  }`}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <p
+                          className={`mt-2 text-xs text-center ${
+                            darkMode ? "text-slate-300" : "text-slate-600"
+                          }`}
+                        >
+                          Clicca su una schermata per ingrandirla
+                        </p>
+                      </div>
+                    ) : (
+                      <div
+                        className={`mt-5 rounded-xl border border-dashed p-3.5 flex items-center gap-3 text-xs sm:text-sm ${
+                          darkMode
+                            ? "border-slate-700 bg-slate-950/50 text-slate-300"
+                            : "border-slate-300 bg-slate-50 text-slate-600"
+                        }`}
+                      >
+                        <ImageIcon className="w-4 h-4 shrink-0" />
+                        <span>Anteprime schermate disponibili a breve</span>
+                      </div>
+                    )}
+
+                    {app.legalNote && (
+                      <p
+                        className={`mt-4 text-xs sm:text-sm border rounded-xl p-3.5 leading-relaxed ${
+                          darkMode
+                            ? "text-slate-300 bg-slate-950/70 border-slate-800"
+                            : "text-slate-700 bg-slate-50 border-slate-200"
+                        }`}
+                      >
+                        {app.legalNote}
+                      </p>
+                    )}
                   </div>
 
-                  <p
-                    className={`mt-4 text-sm sm:text-base leading-relaxed ${
-                      darkMode ? "text-slate-200" : "text-slate-700"
+                  <div
+                    className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
+                      darkMode ? "border-slate-800" : "border-slate-200"
                     }`}
                   >
-                    {app.shortDescription}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5">
-                    {app.features.map((feat, idx) => (
-                      <li
-                        key={idx}
-                        className={`flex items-start gap-2.5 text-sm leading-relaxed ${
-                          darkMode ? "text-slate-200" : "text-slate-800"
-                        }`}
-                      >
-                        <CheckCircle2
-                          className={`w-4 h-4 shrink-0 mt-1 ${
-                            darkMode ? "text-sky-400" : "text-sky-700"
-                          }`}
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* ANTEPRIMA SCREENSHOT */}
-                  {app.screenshots && app.screenshots.length > 0 ? (
-                    <div className="mt-5">
-                      <div className="grid grid-cols-3 gap-2.5">
-                        {app.screenshots.map((shot, idx) => {
-                          const src = typeof shot === "string" ? shot : shot.src;
-                          const alt =
-                            typeof shot === "string"
-                              ? `${app.name} - Schermata ${idx + 1}`
-                              : shot.alt;
-                          return (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => setLightboxImage({ src, alt })}
-                              className={`group relative rounded-xl border overflow-hidden aspect-[9/19] ${
-                                darkMode
-                                  ? "border-slate-700 bg-slate-950"
-                                  : "border-slate-300 bg-slate-100"
-                              }`}
-                              title="Clicca per ingrandire"
-                            >
-                              <img
-                                src={src}
-                                alt={alt}
-                                className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-200"
-                              />
-                            </button>
-                          );
-                        })}
-                      </div>
-                      <p
-                        className={`mt-2 text-xs text-center ${
-                          darkMode ? "text-slate-300" : "text-slate-600"
-                        }`}
-                      >
-                        Clicca su una schermata per ingrandirla
-                      </p>
+                    <div className={`text-xs sm:text-sm ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                      <div>Aggiornata: {app.updatedAt}</div>
+                      <div>Dimensione: {app.size}</div>
                     </div>
-                  ) : (
-                    <div
-                      className={`mt-5 rounded-xl border border-dashed p-3.5 flex items-center gap-3 text-xs sm:text-sm ${
-                        darkMode
-                          ? "border-slate-700 bg-slate-950/50 text-slate-300"
-                          : "border-slate-300 bg-slate-50 text-slate-600"
-                      }`}
-                    >
-                      <ImageIcon className="w-4 h-4 shrink-0" />
-                      <span>Anteprime schermate disponibili a breve</span>
-                    </div>
-                  )}
 
-                  {app.legalNote && (
-                    <p
-                      className={`mt-4 text-xs sm:text-sm border rounded-xl p-3.5 leading-relaxed ${
-                        darkMode
-                          ? "text-slate-300 bg-slate-950/70 border-slate-800"
-                          : "text-slate-700 bg-slate-50 border-slate-200"
-                      }`}
+                    <a
+                      href={app.downloadUrl}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
                     >
-                      {app.legalNote}
-                    </p>
-                  )}
-                </div>
-
-                <div
-                  className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
-                    darkMode ? "border-slate-800" : "border-slate-200"
-                  }`}
-                >
-                  <div className={`text-xs sm:text-sm ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                    <div>Aggiornata: {app.updatedAt}</div>
-                    <div>Dimensione: {app.size}</div>
+                      <Download className="w-4 h-4" />
+                      <span>{app.downloadLabel || "Scarica APK"}</span>
+                    </a>
                   </div>
-
-                  <a
-                    href={app.downloadUrl}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>Scarica APK</span>
-                  </a>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </section>
 
-        {/* GUIDA INSTALLAZIONE APK */}
+        {/* GUIDA INSTALLAZIONE */}
         <section
           id="come-installare"
           className={`border-t ${
@@ -480,15 +491,15 @@ export default function App() {
               <span>Guida rapida</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold">
-              Come installare un file APK su Android
+              Come installare o avviare APK e file EXE
             </h2>
             <p
               className={`mt-1.5 text-sm sm:text-base max-w-2xl leading-relaxed ${
                 darkMode ? "text-slate-300" : "text-slate-700"
               }`}
             >
-              Poiché queste app sono progetti hobbistici non pubblicati sul Google Play Store,
-              Android richiede una semplice conferma manuale la prima volta.
+              Poiché questi strumenti sono progetti hobbistici distribuiti direttamente, Android e
+              Windows possono richiedere una semplice conferma manuale la prima volta.
             </p>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -548,7 +559,7 @@ export default function App() {
                   Scrivimi direttamente per segnalare malfunzionamenti, proporre nuove funzionalità o
                   condividere idee per migliorare le app. Per aiutarmi a risolvere più in fretta,
                   indica nell&apos;email il <strong>nome dell&apos;app</strong>, la{" "}
-                  <strong>versione</strong> e il <strong>modello/versione di Android</strong>.
+                  <strong>versione</strong> e il <strong>sistema/dispositivo</strong>.
                 </p>
                 {SITE_CONFIG.contactEmail && (
                   <p

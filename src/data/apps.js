@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   brandName: "FDC Sviluppo",
   tagline: "Utility amatoriali per Android e PC, gratuite, leggere e senza pubblicità.",
-  donateUrl: "https://paypal.me/fdcsviluppo",
+  donateUrl: "https://www.paypal.com/paypalme/fdcsviluppo",
   kofiUrl: "https://ko-fi.com/fdcsviluppo",
   githubProfile: "https://github.com/fdcsviluppo",
   contactEmail: "fildek83@gmail.com",
@@ -13,7 +13,7 @@ export const APPS_CATALOG = [
     name: "FDC Meteo Hub",
     iconUrl: "./fdc-meteo-hub.jpg",
     iconAlt: "Icona di FDC Meteo Hub",
-    category: "android", // In futuro useremo anche "windows" per la sezione PC
+    category: "android",
     status: "Disponibile",
     version: "1.1.0",
     updatedAt: "Novembre 2026",
@@ -85,5 +85,44 @@ export const APPS_CATALOG = [
     versionJsonUrl: "./versions/scanner.json",
     legalNote:
       "Tutta l'elaborazione delle immagini, l'OCR e la generazione dei PDF avvengono esclusivamente in locale sul tuo dispositivo. Nessun file viene raccolto o trasmesso.",
+  },
+{
+    id: "fdc-awake",
+    name: "FDC Awake",
+    iconUrl: "./fdc-awake.ico",
+    iconAlt: "Icona di FDC Awake",
+    category: "windows",
+    status: "Disponibile",
+    version: "1.0.0",
+    updatedAt: "Novembre 2026",
+    size: "29.26 MB",
+    platformLabel: "Windows (.exe)",
+    downloadLabel: "Scarica EXE",
+    shortDescription:
+      "Utility discreta nella system tray che mantiene attivo il PC e lo schermo quando non tocchi mouse o tastiera: ideale per presentazioni, riunioni, lettura o download.",
+    features: [
+      "Posizionamento diretto nella system tray senza finestre ingombranti",
+      "Passaggio rapido tra stato Attivo e In pausa con tooltip e icone dedicate",
+      "Finestra Info e Privacy integrata con promemoria per il blocco schermo (Win + L)",
+      "Funzionamento 100% in locale, senza raccolta dati o invio esterno",
+    ],
+    screenshots: [
+      {
+        src: "./screenshots/awake-attivo.png",
+        alt: "FDC Awake: stato attivo nella system tray di Windows",
+      },
+      {
+        src: "./screenshots/awake-pausa.png",
+        alt: "FDC Awake: stato in pausa nella system tray di Windows",
+      },
+      {
+        src: "./screenshots/awake-info.png",
+        alt: "FDC Awake: finestra Info e Privacy",
+      },
+    ],
+    downloadUrl:
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/awake-v1.0.0/FDC_Awake_V1.0.exe",
+    legalNote:
+      "Utility gratuita fornita 'così com'è'. Se usata su un PC aziendale o di lavoro, attieniti sempre alle policy interne; per bloccare lo schermo quando ti allontani usa Win + L oppure metti l'app in pausa.",
   },
 ];

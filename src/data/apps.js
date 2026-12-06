@@ -86,7 +86,7 @@ export const APPS_CATALOG = [
     legalNote:
       "Tutta l'elaborazione delle immagini, l'OCR e la generazione dei PDF avvengono esclusivamente in locale sul tuo dispositivo. Nessun file viene raccolto o trasmesso.",
   },
-{
+  {
     id: "fdc-awake",
     name: "FDC Awake",
     iconUrl: "./fdc-awake.ico",
@@ -124,5 +124,44 @@ export const APPS_CATALOG = [
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/awake-v1.0.0/FDC_Awake_V1.0.exe",
     legalNote:
       "Utility gratuita fornita 'così com'è'. Se usata su un PC aziendale o di lavoro, attieniti sempre alle policy interne; per bloccare lo schermo quando ti allontani usa Win + L oppure metti l'app in pausa.",
+  },
+  {
+    id: "fdc-pdf-utility",
+    name: "FDC PDF Utility",
+    iconUrl: "./pdfutility.png",
+    iconAlt: "Icona di FDC PDF Utility",
+    category: "windows",
+    status: "Disponibile",
+    version: "2.1.0",
+    updatedAt: "Dicembre 2026",
+    size: "249 MB",
+    platformLabel: "Windows (Installer)",
+    downloadLabel: "Scarica Installer",
+    shortDescription:
+      "Programma gratuito per Windows per gestire PDF interamente in locale: unione e divisione, compressione, conversione Word/immagini, protezione/sblocco password, OCR, numerazione pagine e traduzione offline (IT/EN/FR/ES/RU).",
+    features: [
+      "Unione e divisione PDF, compressione, conversione in Word o immagini (e viceversa)",
+      "Protezione e sblocco con password, numerazione pagine e OCR offline su documenti scansionati",
+      "Traduttore offline integrato in italiano, inglese, francese, spagnolo e russo",
+      "Interfaccia in italiano e inglese con temi chiaro, scuro e ad alto contrasto • Licenza GNU AGPL-3.0",
+    ],
+    screenshots: [
+      {
+        src: "./screenshots/PDFutility-1.jpg",
+        alt: "FDC PDF Utility v2.1: schermata principale con schede operative e anteprima documento",
+      },
+      {
+        src: "./screenshots/PDFutility-2.jpg",
+        alt: "FDC PDF Utility v2.1: strumenti di divisione/pagine, compressione e conversione PDF/immagini",
+      },
+      {
+        src: "./screenshots/PDFutility-3.jpg",
+        alt: "FDC PDF Utility v2.1: protezione/sblocco PDF, OCR, numerazione pagine e traduttore",
+      },
+    ],
+    downloadUrl:
+      "https://github.com/fdcsviluppo/FDC-PDF-Utility/releases/download/v2.1/FDC_PDF_Utility_Setup_2.1.exe",
+    legalNote:
+      "Distribuito gratuitamente 'così com'è' (AS-IS) sotto licenza GNU AGPL-3.0, senza garanzie. Elaborazione locale sul PC: verifica sempre i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli originali e ricorda che le password dei PDF non sono recuperabili.",
   },
 ];

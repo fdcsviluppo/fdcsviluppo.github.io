@@ -54,15 +54,15 @@ export default function App() {
   const installSteps = [
     {
       title: "1. Scarica il file di installazione",
-      desc: "Premi il pulsante 'Scarica APK' per le app Android oppure 'Scarica EXE' per l'eseguibile Windows. Il browser scaricherà il file direttamente sul tuo dispositivo.",
+      desc: "Premi il pulsante 'Scarica APK' per le app Android oppure 'Scarica EXE' / 'Scarica Installer' per i programmi Windows. Il browser scaricherà il file direttamente sul tuo dispositivo.",
     },
     {
       title: "2. Autorizza l'avvio o l'installazione",
-      desc: "Su Android apri il file APK e, se richiesto, consenti l'installazione da questa fonte. Su Windows, per un eseguibile non firmato SmartScreen potrebbe mostrare un avviso: puoi procedere se ti fidi della fonte.",
+      desc: "Su Android apri il file APK e, se richiesto, consenti l'installazione da questa fonte. Su Windows, per installer o eseguibili non firmati SmartScreen potrebbe mostrare un avviso ('Ulteriori informazioni' > 'Esegui comunque').",
     },
     {
       title: "3. Completa l'uso e aggiorna in futuro",
-      desc: "Su Android conferma 'Installa' (gli aggiornamenti si installano sopra la versione esistente senza perdere i dati); su Windows l'eseguibile è pronto all'uso o nella system tray.",
+      desc: "Su Android conferma 'Installa' (gli aggiornamenti si installano sopra la versione esistente); su Windows segui la procedura guidata dell'installer oppure avvia direttamente l'eseguibile nella system tray.",
     },
   ];
 
@@ -189,9 +189,9 @@ export default function App() {
               }`}
             >
               {SITE_CONFIG.tagline} Scarica direttamente le ultime versioni di{" "}
-              <strong>FDC Meteo Hub</strong>, <strong>FDC Scanner</strong> e{" "}
-              <strong>FDC Awake</strong>, scopri le funzionalità e resta aggiornato sulle nuove
-              uscite.
+              <strong>FDC Meteo Hub</strong>, <strong>FDC Scanner</strong>,{" "}
+              <strong>FDC Awake</strong> e <strong>FDC PDF Utility</strong>, scopri le funzionalità
+              e resta aggiornato sulle nuove uscite.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -323,9 +323,12 @@ export default function App() {
                                 setLightboxImage({
                                   src: app.iconUrl,
                                   alt: app.iconAlt || `Icona di ${app.name}`,
+                                  isWide: false,
                                 })
                               }
-                              className="w-full h-full object-cover cursor-pointer hover:scale-105 transition duration-200"
+                              className={`w-full h-full cursor-pointer hover:scale-105 transition duration-200 ${
+                                isWindowsApp ? "object-contain p-1" : "object-cover"
+                              }`}
                             />
                           ) : (
                             getFallbackIcon(app)
@@ -395,7 +398,13 @@ export default function App() {
                               <button
                                 key={idx}
                                 type="button"
-                                onClick={() => setLightboxImage({ src, alt })}
+                                onClick={() =>
+                                  setLightboxImage({
+                                    src,
+                                    alt,
+                                    isWide: isWindowsApp,
+                                  })
+                                }
                                 className={`group relative rounded-xl border overflow-hidden ${
                                   isWindowsApp ? "aspect-[4/3] p-1" : "aspect-[9/19]"
                                 } ${
@@ -738,8 +747,9 @@ export default function App() {
                     </p>
                     <p>
                       L&apos;autore non potrà in alcun caso essere ritenuto responsabile per eventuali
-                      danni diretti o indiretti, perdite di dati, malfunzionamenti o decisioni
-                      assunte dall&apos;utente sulla base delle informazioni o degli strumenti forniti.
+                      danni diretti o indiretti, perdite di dati, malfunzionamenti del programma o
+                      decisioni assunte dall&apos;utente sulla base delle informazioni o degli
+                      strumenti forniti.
                     </p>
                   </div>
                 )}
@@ -813,7 +823,7 @@ export default function App() {
                         darkMode ? "text-emerald-400" : "text-emerald-700"
                       }`}
                     />
-                    <span>3. Privacy dei documenti (FDC Scanner) e Cookie Policy del sito</span>
+                    <span>3. Privacy dei documenti (FDC Scanner / FDC PDF Utility) e Cookie Policy</span>
                   </span>
                   {openFaq === 2 ? (
                     <ChevronUp className="w-4 h-4 shrink-0" />
@@ -830,11 +840,11 @@ export default function App() {
                     }`}
                   >
                     <p>
-                      <strong>Elaborazione locale su FDC Scanner:</strong> tutte le operazioni di
-                      acquisizione fotografica, ritaglio prospettico, riconoscimento testo (OCR) e
-                      generazione dei file PDF/immagini avvengono esclusivamente in locale sul
-                      dispositivo dell&apos;utente. Nessun documento viene inviato a server esterni o
-                      raccolto dall&apos;autore. Il backup dei file salvati resta a cura dell&apos;utente.
+                      <strong>Elaborazione locale su FDC Scanner e FDC PDF Utility:</strong> tutte
+                      le operazioni su documenti, immagini, OCR, compressione, protezione password e
+                      traduzioni offline avvengono esclusivamente in locale sul dispositivo
+                      dell&apos;utente. Nessun file viene inviato a server esterni o raccolto
+                      dall&apos;autore. Il backup dei file originali resta a cura dell&apos;utente.
                     </p>
                     <p>
                       <strong>Privacy del sito web:</strong> questo sito è una vetrina statica che non
@@ -876,7 +886,9 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl p-3.5 shadow-2xl text-slate-100"
+            className={`relative w-full bg-slate-900 border border-slate-700 rounded-2xl p-3.5 shadow-2xl text-slate-100 ${
+              lightboxImage.isWide ? "max-w-4xl" : "max-w-sm"
+            }`}
           >
             <button
               type="button"
@@ -889,7 +901,7 @@ export default function App() {
             <img
               src={lightboxImage.src}
               alt={lightboxImage.alt}
-              className="w-full max-h-[80vh] object-contain rounded-xl"
+              className="w-full max-h-[82vh] object-contain rounded-xl"
             />
             <p className="mt-2.5 text-center text-xs sm:text-sm text-slate-300">{lightboxImage.alt}</p>
           </div>

@@ -45,7 +45,7 @@ export const APPS_CATALOG = [
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v1.0.0/FDC_Meteo_Hub_V1.1.apk",
     versionJsonUrl: "./versions/meteo-hub.json",
     legalNote:
-      "I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
   },
   {
     id: "fdc-scanner",
@@ -84,7 +84,7 @@ export const APPS_CATALOG = [
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/scanner-v1.3.0/FDC_Scanner_V1_3.apk",
     versionJsonUrl: "./versions/scanner.json",
     legalNote:
-      "Tutta l'elaborazione delle immagini, l'OCR e la generazione dei PDF avvengono esclusivamente in locale sul tuo dispositivo. Nessun file viene raccolto o trasmesso.",
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. Tutta l'elaborazione delle immagini, l'OCR e la generazione dei PDF avvengono esclusivamente in locale sul tuo dispositivo. Nessun file viene raccolto o trasmesso.",
   },
   {
     id: "fdc-awake",
@@ -123,7 +123,7 @@ export const APPS_CATALOG = [
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/awake-v1.0.0/FDC_Awake_V1.0.exe",
     legalNote:
-      "Utility gratuita fornita 'così com'è'. Se usata su un PC aziendale o di lavoro, attieniti sempre alle policy interne; per bloccare lo schermo quando ti allontani usa Win + L oppure metti l'app in pausa.",
+      "© 2026 FDC Sviluppo. Utility gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. Se usata su un PC aziendale o di lavoro, attieniti sempre alle policy interne; per bloccare lo schermo quando ti allontani usa Win + L oppure metti l'app in pausa.",
   },
   {
     id: "fdc-pdf-utility",

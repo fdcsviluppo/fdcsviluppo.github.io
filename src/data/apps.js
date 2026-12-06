@@ -162,6 +162,6 @@ export const APPS_CATALOG = [
     downloadUrl:
       "https://github.com/fdcsviluppo/FDC-PDF-Utility/releases/download/v2.1/FDC_PDF_Utility_Setup_2.1.exe",
     legalNote:
-      "Distribuito gratuitamente 'così com'è' (AS-IS) sotto licenza GNU AGPL-3.0, senza garanzie. Elaborazione locale sul PC: verifica sempre i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli originali e ricorda che le password dei PDF non sono recuperabili.",
+      "© 2026 FDC Sviluppo. Programma gratuito distribuito «così com'è» (AS-IS), senza garanzie di alcun tipo, sotto licenza GNU AGPL-3.0; il codice sorgente è disponibile su https://github.com/fdcsviluppo/FDC-PDF-Utility. I file vengono elaborati localmente sul tuo PC; solo il traduttore scarica i modelli linguistici la prima volta che usi una coppia di lingue. Verifica sempre i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli originali e ricorda che le password dei PDF non sono recuperabili.",
   },
 ];

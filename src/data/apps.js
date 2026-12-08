@@ -11,7 +11,7 @@ export const APPS_CATALOG = [
   {
     id: "fdc-meteo-hub",
     name: "FDC Meteo Hub",
-    iconUrl: "./fdc-meteo-hub.jpg",
+    iconUrl: "./fdc-meteo-hub.png",
     iconAlt: "Icona di FDC Meteo Hub",
     category: "android",
     status: "Disponibile",
@@ -50,7 +50,7 @@ export const APPS_CATALOG = [
   {
     id: "fdc-scanner",
     name: "FDC Scanner",
-    iconUrl: "./fdc-scanner.jpg",
+    iconUrl: "./fdc-scanner.png",
     iconAlt: "Icona di FDC Scanner",
     category: "android",
     status: "Disponibile",
@@ -89,7 +89,7 @@ export const APPS_CATALOG = [
   {
     id: "fdc-awake",
     name: "FDC Awake",
-    iconUrl: "./fdc-awake.ico",
+    iconUrl: "./fdc-awake.png",
     iconAlt: "Icona di FDC Awake",
     category: "windows",
     status: "Disponibile",

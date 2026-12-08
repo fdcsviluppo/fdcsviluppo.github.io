@@ -95,11 +95,13 @@ export default function App() {
             : "border-slate-200 bg-white/95"
         }`}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-24 flex items-center justify-between gap-3">
           <a href="#" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-600 to-indigo-700 flex items-center justify-center text-white font-extrabold shadow-sm">
-              FDC
-            </span>
+            <img
+              src="./logo-fdc-192.png"
+              alt={`Logo di ${SITE_CONFIG.brandName}`}
+              className="h-14 sm:h-24 w-auto max-w-[260px] rounded-md object-contain shrink-0"
+            />
             <span>{SITE_CONFIG.brandName}</span>
           </a>
 
@@ -108,6 +110,7 @@ export default function App() {
               href="#applicazioni"
               className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
             >
+
               Applicazioni
             </a>
             <a
@@ -703,6 +706,7 @@ export default function App() {
             <h2 className="text-2xl sm:text-3xl font-bold">Note Legali, Disclaimer e Privacy</h2>
 
             <div className="mt-6 space-y-3">
+              {/* 1. AS-IS */}
               <div
                 className={`rounded-xl border overflow-hidden ${
                   darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
@@ -755,6 +759,7 @@ export default function App() {
                 )}
               </div>
 
+              {/* 2. FDC Meteo Hub */}
               <div
                 className={`rounded-xl border overflow-hidden ${
                   darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
@@ -806,6 +811,7 @@ export default function App() {
                 )}
               </div>
 
+              {/* 3. FDC Scanner e Privacy documenti/sito */}
               <div
                 className={`rounded-xl border overflow-hidden ${
                   darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
@@ -823,7 +829,7 @@ export default function App() {
                         darkMode ? "text-emerald-400" : "text-emerald-700"
                       }`}
                     />
-                    <span>3. Privacy dei documenti (FDC Scanner / FDC PDF Utility) e Cookie Policy</span>
+                    <span>3. Privacy dei documenti (FDC Scanner), elaborazione locale e Cookie Policy</span>
                   </span>
                   {openFaq === 2 ? (
                     <ChevronUp className="w-4 h-4 shrink-0" />
@@ -840,16 +846,117 @@ export default function App() {
                     }`}
                   >
                     <p>
-                      <strong>Elaborazione locale su FDC Scanner e FDC PDF Utility:</strong> tutte
-                      le operazioni su documenti, immagini, OCR, compressione, protezione password e
-                      traduzioni offline avvengono esclusivamente in locale sul dispositivo
-                      dell&apos;utente. Nessun file viene inviato a server esterni o raccolto
-                      dall&apos;autore. Il backup dei file originali resta a cura dell&apos;utente.
+                      <strong>Elaborazione locale su FDC Scanner:</strong> l&apos;acquisizione, il
+                      ritaglio, l&apos;OCR offline e la generazione dei PDF avvengono interamente in
+                      locale sul dispositivo Android. Nessun documento viene inviato a server esterni o
+                      raccolto dall&apos;autore.
                     </p>
                     <p>
                       <strong>Privacy del sito web:</strong> questo sito è una vetrina statica che non
                       utilizza cookie di profilazione, non integra traccianti pubblicitari e non
                       raccoglie dati personali dei visitatori.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* 4. FDC PDF Utility */}
+              <div
+                className={`rounded-xl border overflow-hidden ${
+                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === 3}
+                  onClick={() => setOpenFaq(openFaq === 3 ? -1 : 3)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <FileText
+                      className={`w-4 h-4 shrink-0 ${
+                        darkMode ? "text-sky-400" : "text-sky-700"
+                      }`}
+                    />
+                    <span>4. Avvertenze e licenza per FDC PDF Utility (GNU AGPL-3.0)</span>
+                  </span>
+                  {openFaq === 3 ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                </button>
+                {openFaq === 3 && (
+                  <div
+                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                      darkMode
+                        ? "text-slate-300 border-slate-800"
+                        : "text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    <p>
+                      <strong>FDC PDF Utility</strong> è distribuito gratuitamente &quot;così
+                      com&apos;è&quot; (AS-IS), senza garanzie di alcun tipo, sotto licenza{" "}
+                      <strong>GNU AGPL-3.0</strong>. Il codice sorgente è disponibile su{" "}
+                      <a
+                        href="https://github.com/fdcsviluppo/FDC-PDF-Utility"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline font-medium"
+                      >
+                        https://github.com/fdcsviluppo/FDC-PDF-Utility
+                      </a>
+                      .
+                    </p>
+                    <p>
+                      I file vengono elaborati localmente sul tuo PC; solo il traduttore scarica i
+                      modelli linguistici la prima volta che usi una coppia di lingue. Verifica sempre
+                      i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli
+                      originali e ricorda che le password dei PDF non sono recuperabili.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* 5. FDC Awake */}
+              <div
+                className={`rounded-xl border overflow-hidden ${
+                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === 4}
+                  onClick={() => setOpenFaq(openFaq === 4 ? -1 : 4)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Monitor
+                      className={`w-4 h-4 shrink-0 ${
+                        darkMode ? "text-indigo-400" : "text-indigo-700"
+                      }`}
+                    />
+                    <span>5. Avvertenze per FDC Awake (mantenimento attivo e policy aziendali)</span>
+                  </span>
+                  {openFaq === 4 ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                </button>
+                {openFaq === 4 && (
+                  <div
+                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                      darkMode
+                        ? "text-slate-300 border-slate-800"
+                        : "text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    <p>
+                      <strong>FDC Awake</strong> funziona interamente in locale senza raccolta dati.
+                      Se lo utilizzi su un PC aziendale o di lavoro, attieniti sempre alle policy
+                      interne; quando ti allontani dal computer, blocca manualmente lo schermo con{" "}
+                      <strong>Win + L</strong> oppure metti l&apos;applicazione in pausa.
                     </p>
                   </div>
                 )}

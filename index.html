@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>FDC Sviluppo – App Android Gratuiti (FDC Meteo Hub, FDC Scanner) &amp; Utility</title>
+    <title>FDC Sviluppo – App Android Gratuiti &amp; Utility PC Windows (FDC Meteo Hub, FDC Scanner, FDC Awake, FDC PDF Utility)</title>
     <meta
       name="description"
       content="FDC Sviluppo: applicazioni Android gratuite senza pubblicità e senza tracciamento. Scarica FDC Meteo Hub per previsioni multi-modello e allerte Protezione Civile, e FDC Scanner per scansione documenti e OCR offline."
@@ -17,9 +17,10 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0284c7" />
 
-    <!-- Favicon e icone per anteprime (sostituisci https://fdcsviluppo.github.io/ con il tuo URL GitHub Pages reale) -->
-    <link rel="icon" type="image/jpeg" href="./fdc-meteo-hub.jpg" />
-    <link rel="apple-touch-icon" href="./fdc-meteo-hub.jpg" />
+    <!-- Favicon e icone per anteprime del brand FDC Sviluppo -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./logo-fdc-compatta.png" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" href="./logo-fdc-compatta.png" />
 
     <!-- Open Graph / Anteprime Social e Messaggistica -->
     <meta property="og:type" content="website" />
@@ -31,11 +32,11 @@
     />
     <meta
       property="og:description"
-      content="Strumenti pratici e gratuiti senza pubblicità: FDC Meteo Hub per meteo e allerte Protezione Civile, FDC Scanner per PDF e OCR locale su Android."
+      content="Strumenti pratici e gratuiti senza pubblicità: FDC Meteo Hub e FDC Scanner per Android, oltre a FDC Awake e FDC PDF Utility per PC Windows con elaborazione locale."
     />
     <meta property="og:url" content="https://fdcsviluppo.github.io/" />
-    <meta property="og:image" content="https://fdcsviluppo.github.io/fdc-meteo-hub.jpg" />
-    <meta property="og:image:alt" content="Icona di FDC Meteo Hub – FDC Sviluppo" />
+    <meta property="og:image" content="https://fdcsviluppo.github.io/logo-fdc-192.png" />
+    <meta property="og:image:alt" content="Logo di FDC Sviluppo" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -47,7 +48,7 @@
       name="twitter:description"
       content="App Android gratuite e senza pubblicità: previsioni multi-modello con FDC Meteo Hub e scanner OCR offline con FDC Scanner."
     />
-    <meta name="twitter:image" content="https://fdcsviluppo.github.io/fdc-meteo-hub.jpg" />
+    <meta name="twitter:image" content="https://fdcsviluppo.github.io/logo-fdc-192.png" />
 
     <!-- Dati Strutturati JSON-LD per Motori di Ricerca -->
     <script type="application/ld+json">
@@ -91,6 +92,36 @@
             },
             "image": "https://fdcsviluppo.github.io/fdc-scanner.jpg",
             "description": "Scanner portatile per documenti su Android con rilevamento bordi, OCR offline, creazione PDF multi-pagina ed elaborazione 100% locale."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "FDC Awake",
+            "operatingSystem": "Windows",
+            "applicationCategory": "UtilitiesApplication",
+            "inLanguage": ["it"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "description": "Utility leggera per Windows nella system tray che impedisce la sospensione o lo spegnimento dello schermo durante presentazioni e attività."
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "FDC PDF Utility",
+            "operatingSystem": "Windows",
+            "applicationCategory": "ProductivityApplication",
+            "inLanguage": ["it", "en"],
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            },
+            "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+            "codeRepository": "https://github.com/fdcsviluppo/FDC-PDF-Utility",
+            "description": "Suite desktop per la gestione locale di file PDF su Windows (unione, divisione, compressione, conversione, OCR, protezione password e traduzione)."
           }
         ]
       }

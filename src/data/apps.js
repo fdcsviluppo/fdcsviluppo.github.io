@@ -165,19 +165,3 @@ export const APPS_CATALOG = [
       "© 2026 FDC Sviluppo. Programma gratuito distribuito «così com'è» (AS-IS), senza garanzie di alcun tipo, sotto licenza GNU AGPL-3.0; il codice sorgente è disponibile su https://github.com/fdcsviluppo/FDC-PDF-Utility. I file vengono elaborati localmente sul tuo PC; solo il traduttore scarica i modelli linguistici la prima volta che usi una coppia di lingue. Verifica sempre i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli originali e ricorda che le password dei PDF non sono recuperabili.",
   },
 ];
-```[cite: 8, 10]
-
-<Steps>
-  <Step subtitle="Salvataggio file" title="Sostituisci apps.js in locale">
-    Incolla il codice qui sopra dentro `src/data/apps.js` (o il percorso del tuo file `apps.js`) e salva[cite: 10].
-    *Verification:* La proprietà `size` di `fdc-pdf-utility` riporta `"288 MB"`[cite: 8, 10].
-  </Step>
-  <Step subtitle="Build e verifica" title="Controlla la build del sito">
-    Esegui `npm run build` nel terminale dentro la cartella del sito[cite: 12].
-    *Verification:* La build termina senza errori.
-  </Step>
-  <Step subtitle="Commit finale" title="Fai commit e push del sito">
-    Lancia `git add .`, `git commit -m "Aggiorna dimensione FDC PDF Utility 2.1"` e `git push` nella cartella del repository del sito[cite: 8].
-    *Verification:* `git status` risulta pulito e l'aggiornamento è online su `fdcsviluppo.github.io`[cite: 11].
-  </Step>
-</Steps>

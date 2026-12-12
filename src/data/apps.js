@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
 export const APPS_CATALOG = [
   {
     id: "fdc-meteo-hub",
-    name: "FDC Meteo Hub",
+    name: "FDC Meteo Hub per Android",
     iconUrl: "./fdc-meteo-hub.png",
     iconAlt: "Icona di FDC Meteo Hub",
     category: "android",
@@ -48,8 +48,47 @@ export const APPS_CATALOG = [
       "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
   },
   {
+    id: "fdc-meteo-hub-windows",
+    name: "FDC Meteo Hub per Windows",
+    iconUrl: "./fdc-meteo-hub-win.png",
+    iconAlt: "Icona di FDC Meteo Hub per Windows",
+    category: "windows",
+    status: "Disponibile",
+    version: "1.0.0",
+    updatedAt: "Dicembre 2026",
+    size: "95.4 MB",
+    platformLabel: "Windows (Installer)",
+    downloadLabel: "Scarica Installer",
+    shortDescription:
+      "Versione per Windows di FDC Meteo Hub con sintesi e accordo tra modelli, trend orario, grafici termici, allerte Protezione Civile, radar meteo in tempo reale e bollettino nautico.",
+    features: [
+      "Sintesi rapida con accordo tra modelli, trend orario, previsioni multi-giorno e grafici termici (24h storico e previsione)",
+      "Allerte ufficiali Protezione Civile (idraulica, idrogeologica, temporali) e indicatori di sicurezza stradale",
+      "Radar meteo in tempo reale su mappa con precipitazioni, copertura nuvolosa e scala dBZ",
+      "Schede tematiche (Meteo, Radar, Fulmini, Grandine, Nautica, Pollini, Astronomia), preferiti rapidi e selettore 1h/3h",
+    ],
+    screenshots: [
+      {
+        src: "./screenshots/meteo-win-1.png",
+        alt: "FDC Meteo Hub per Windows: scheda Meteo con sintesi e accordo modelli, trend orario, allerta Protezione Civile, sicurezza stradale e grafici termici",
+      },
+      {
+        src: "./screenshots/meteo-win-2.png",
+        alt: "FDC Meteo Hub per Windows: scheda Radar con mappa precipitazioni e copertura nuvolosa in tempo reale e scala dBZ",
+      },
+      {
+        src: "./screenshots/meteo-win-3.png",
+        alt: "FDC Meteo Hub per Windows: scheda Nautica con stato del mare, onde, vento e visibilità, oltre a preferiti e schede tematiche",
+      },
+    ],
+    downloadUrl:
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo_win_v.1.0/FDC_Meteo_Hub_Setup_v1.0.exe",
+    legalNote:
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo, radar e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile, Windy). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
+  },
+  {
     id: "fdc-scanner",
-    name: "FDC Scanner",
+    name: "FDC Scanner per Android",
     iconUrl: "./fdc-scanner.png",
     iconAlt: "Icona di FDC Scanner",
     category: "android",
@@ -88,7 +127,7 @@ export const APPS_CATALOG = [
   },
   {
     id: "fdc-awake",
-    name: "FDC Awake",
+    name: "FDC Awake per Windows",
     iconUrl: "./fdc-awake.png",
     iconAlt: "Icona di FDC Awake",
     category: "windows",
@@ -127,7 +166,7 @@ export const APPS_CATALOG = [
   },
   {
     id: "fdc-pdf-utility",
-    name: "FDC PDF Utility",
+    name: "FDC PDF Utility per Windows",
     iconUrl: "./pdfutility.png",
     iconAlt: "Icona di FDC PDF Utility",
     category: "windows",

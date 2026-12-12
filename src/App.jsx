@@ -17,6 +17,7 @@ import {
   ChevronDown,
   ChevronUp,
   X,
+  Menu,
   Sun,
   Moon,
   Mail,
@@ -32,6 +33,7 @@ export default function App() {
   const [lightboxImage, setLightboxImage] = useState(null);
   const [darkMode, setDarkMode] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const hasWindowsApps = APPS_CATALOG.some((app) => app.category === "windows");
 
@@ -50,6 +52,13 @@ export default function App() {
       setCopiedEmail(false);
     }
   };
+
+  const navLinks = [
+    { href: "#applicazioni", label: "Applicazioni" },
+    { href: "#come-installare", label: "Come installare" },
+    { href: "#contatti", label: "Segnalazioni" },
+    { href: "#note-legali", label: "Note Legali & Privacy" },
+  ];
 
   const installSteps = [
     {
@@ -95,7 +104,7 @@ export default function App() {
             : "border-slate-200 bg-white/95"
         }`}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-24 flex items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-3">
           <a href="#" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
             <img
               src="./logo-fdc-192.png"
@@ -106,31 +115,15 @@ export default function App() {
           </a>
 
           <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-6 text-sm font-medium">
-            <a
-              href="#applicazioni"
-              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
-            >
-
-              Applicazioni
-            </a>
-            <a
-              href="#come-installare"
-              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
-            >
-              Come installare
-            </a>
-            <a
-              href="#contatti"
-              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
-            >
-              Segnalazioni
-            </a>
-            <a
-              href="#note-legali"
-              className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
-            >
-              Note Legali &amp; Privacy
-            </a>
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className={darkMode ? "text-slate-200 hover:text-sky-400" : "text-slate-700 hover:text-sky-700"}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -159,9 +152,93 @@ export default function App() {
               <Coffee className="w-4 h-4" />
               <span>Supporta il progetto</span>
             </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Apri menu di navigazione"
+              title="Menu"
+              className={`md:hidden p-2 rounded-xl border transition ${
+                darkMode
+                  ? "bg-slate-900 border-slate-700 text-slate-100 hover:bg-slate-800"
+                  : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200"
+              }`}
+            >
+              <Menu className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </header>
+
+      {/* SIDEBAR A SCOMPARSA SOLO SMARTPHONE (< 768px) */}
+      {mobileMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu laterale"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-50 md:hidden bg-black/70 backdrop-blur-xs flex justify-end"
+        >
+          <aside
+            onClick={(e) => e.stopPropagation()}
+            className={`w-72 max-w-[85vw] h-full border-l p-5 flex flex-col justify-between shadow-2xl ${
+              darkMode
+                ? "bg-slate-950 border-slate-800 text-slate-100"
+                : "bg-white border-slate-200 text-slate-900"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-800/40">
+                <span className="font-bold text-base">{SITE_CONFIG.brandName}</span>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Chiudi menu"
+                  className={`p-2 rounded-xl border ${
+                    darkMode
+                      ? "bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800"
+                      : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200"
+                  }`}
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <nav aria-label="Menu mobile" className="mt-4 flex flex-col gap-1.5">
+                {navLinks.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                      darkMode
+                        ? "text-slate-200 hover:bg-slate-900 hover:text-sky-400"
+                        : "text-slate-700 hover:bg-slate-100 hover:text-sky-700"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="pt-4 border-t border-slate-800/40">
+              <a
+                href="#supporta-progetto"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-semibold transition ${
+                  darkMode
+                    ? "bg-amber-500/15 text-amber-200 border-amber-500/35 hover:bg-amber-500/25"
+                    : "bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200"
+                }`}
+              >
+                <Coffee className="w-4 h-4" />
+                <span>Supporta il progetto</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      )}
 
       <main id="contenuto-principale">
         {/* HERO SECTION */}
@@ -170,7 +247,7 @@ export default function App() {
             darkMode ? "border-slate-800" : "border-slate-200 bg-white"
           }`}
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
             <div
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-medium mb-6 ${
                 darkMode
@@ -219,7 +296,7 @@ export default function App() {
         </section>
 
         {/* SEZIONE APPLICAZIONI */}
-        <section id="applicazioni" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+        <section id="applicazioni" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold">Le mie Applicazioni</h2>
@@ -297,24 +374,24 @@ export default function App() {
             </div>
           </div>
 
-          {/* GRIGLIA SCHEDE APP */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* GRIGLIA SCHEDE APP (3 COLONNE SU DESKTOP LARGO) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {filteredApps.map((app) => {
               const isWindowsApp = app.category === "windows";
               return (
                 <article
                   key={app.id}
-                  className={`rounded-2xl border p-6 flex flex-col justify-between transition ${
+                  className={`rounded-2xl border p-5 flex flex-col justify-between transition ${
                     darkMode
                       ? "bg-slate-900 border-slate-800 hover:border-slate-700"
                       : "bg-white border-slate-200 hover:border-slate-300 shadow-xs"
                   }`}
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex items-center gap-3.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div
-                          className={`w-14 h-14 rounded-2xl border overflow-hidden flex items-center justify-center shrink-0 ${
+                          className={`w-12 h-12 rounded-2xl border overflow-hidden flex items-center justify-center shrink-0 ${
                             darkMode ? "bg-slate-800 border-slate-700" : "bg-slate-100 border-slate-200"
                           }`}
                         >
@@ -337,10 +414,10 @@ export default function App() {
                             getFallbackIcon(app)
                           )}
                         </div>
-                        <div>
-                          <h3 className="text-xl font-bold">{app.name}</h3>
+                        <div className="min-w-0">
+                          <h3 className="text-lg font-bold leading-snug">{app.name}</h3>
                           <div
-                            className={`flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm ${
+                            className={`flex flex-wrap items-center gap-1.5 mt-1 text-xs ${
                               darkMode ? "text-slate-300" : "text-slate-600"
                             }`}
                           >
@@ -362,23 +439,23 @@ export default function App() {
                     </div>
 
                     <p
-                      className={`mt-4 text-sm sm:text-base leading-relaxed ${
+                      className={`mt-3.5 text-sm leading-relaxed ${
                         darkMode ? "text-slate-200" : "text-slate-700"
                       }`}
                     >
                       {app.shortDescription}
                     </p>
 
-                    <ul className="mt-5 space-y-2.5">
+                    <ul className="mt-4 space-y-2">
                       {app.features.map((feat, idx) => (
                         <li
                           key={idx}
-                          className={`flex items-start gap-2.5 text-sm leading-relaxed ${
+                          className={`flex items-start gap-2 text-xs sm:text-sm leading-snug ${
                             darkMode ? "text-slate-200" : "text-slate-800"
                           }`}
                         >
                           <CheckCircle2
-                            className={`w-4 h-4 shrink-0 mt-1 ${
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${
                               darkMode ? "text-sky-400" : "text-sky-700"
                             }`}
                           />
@@ -389,8 +466,8 @@ export default function App() {
 
                     {/* ANTEPRIMA SCREENSHOT */}
                     {app.screenshots && app.screenshots.length > 0 ? (
-                      <div className="mt-5">
-                        <div className="grid grid-cols-3 gap-2.5">
+                      <div className="mt-4">
+                        <div className="grid grid-cols-3 gap-2">
                           {app.screenshots.map((shot, idx) => {
                             const src = typeof shot === "string" ? shot : shot.src;
                             const alt =
@@ -429,7 +506,7 @@ export default function App() {
                           })}
                         </div>
                         <p
-                          className={`mt-2 text-xs text-center ${
+                          className={`mt-1.5 text-[11px] text-center ${
                             darkMode ? "text-slate-300" : "text-slate-600"
                           }`}
                         >
@@ -438,7 +515,7 @@ export default function App() {
                       </div>
                     ) : (
                       <div
-                        className={`mt-5 rounded-xl border border-dashed p-3.5 flex items-center gap-3 text-xs sm:text-sm ${
+                        className={`mt-4 rounded-xl border border-dashed p-3 flex items-center gap-2.5 text-xs ${
                           darkMode
                             ? "border-slate-700 bg-slate-950/50 text-slate-300"
                             : "border-slate-300 bg-slate-50 text-slate-600"
@@ -451,7 +528,7 @@ export default function App() {
 
                     {app.legalNote && (
                       <p
-                        className={`mt-4 text-xs sm:text-sm border rounded-xl p-3.5 leading-relaxed ${
+                        className={`mt-3.5 text-xs border rounded-xl p-3 leading-relaxed ${
                           darkMode
                             ? "text-slate-300 bg-slate-950/70 border-slate-800"
                             : "text-slate-700 bg-slate-50 border-slate-200"
@@ -463,18 +540,18 @@ export default function App() {
                   </div>
 
                   <div
-                    className={`mt-6 pt-4 border-t flex items-center justify-between gap-3 ${
+                    className={`mt-5 pt-3.5 border-t flex items-center justify-between gap-2.5 ${
                       darkMode ? "border-slate-800" : "border-slate-200"
                     }`}
                   >
-                    <div className={`text-xs sm:text-sm ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                    <div className={`text-xs ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
                       <div>Aggiornata: {app.updatedAt}</div>
                       <div>Dimensione: {app.size}</div>
                     </div>
 
                     <a
                       href={app.downloadUrl}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition shadow-xs shrink-0"
                     >
                       <Download className="w-4 h-4" />
                       <span>{app.downloadLabel || "Scarica APK"}</span>
@@ -493,7 +570,7 @@ export default function App() {
             darkMode ? "border-slate-800 bg-slate-900/40" : "border-slate-200 bg-slate-100/80"
           }`}
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div
               className={`flex items-center gap-2 text-sm font-semibold mb-2 ${
                 darkMode ? "text-sky-400" : "text-sky-800"
@@ -543,7 +620,7 @@ export default function App() {
             darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
           }`}
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div
               className={`rounded-2xl border p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 ${
                 darkMode
@@ -625,7 +702,7 @@ export default function App() {
         </section>
 
         {/* BOX SOSTEGNO / DONAZIONE VOLONTARIA */}
-        <section id="supporta-progetto" className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+        <section id="supporta-progetto" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div
             className={`rounded-2xl border p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
               darkMode
@@ -694,7 +771,7 @@ export default function App() {
             darkMode ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
           }`}
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div
               className={`flex items-center gap-2 text-sm font-semibold mb-2 ${
                 darkMode ? "text-sky-400" : "text-sky-800"
@@ -974,7 +1051,7 @@ export default function App() {
             : "border-slate-200 bg-slate-100 text-slate-700"
         }`}
       >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName} — Progetto amatoriale indipendente.
           </p>

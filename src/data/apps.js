@@ -15,9 +15,9 @@ export const APPS_CATALOG = [
     iconAlt: "Icona di FDC Meteo Hub",
     category: "android",
     status: "Disponibile",
-    version: "1.1.0",
-    updatedAt: "Novembre 2026",
-    size: "~18 MB",
+    version: "2.0.0",
+    updatedAt: "Dicembre 2026",
+    size: "4.16 MB",
     platformLabel: "Android (APK)",
     shortDescription:
       "Previsioni meteorologiche dettagliate con confronto multi-modello, bollettini di criticità della Protezione Civile, qualità dell'aria e dati astronomici.",
@@ -42,7 +42,7 @@ export const APPS_CATALOG = [
       },
     ],
     downloadUrl:
-      "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v1.0.0/FDC_Meteo_Hub_V1.1.apk",
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v2.0.0/FDC_Meteo_Hub_V2.0.apk",
     versionJsonUrl: "./versions/meteo-hub.json",
     legalNote:
       "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",

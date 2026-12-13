@@ -107,14 +107,13 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-3">
           <a href="#" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
             <img
-              src="./logo-fdc-192.png"
+              src="./logo-fdc.jpg"
               alt={`Logo di ${SITE_CONFIG.brandName}`}
-              className="h-14 sm:h-24 w-auto max-w-[260px] rounded-md object-contain shrink-0"
+              className="h-12 sm:h-16 w-auto max-w-[260px] rounded-xl object-contain shrink-0 brightness-75 contrast-110"
             />
-            <span>{SITE_CONFIG.brandName}</span>
           </a>
 
-          <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-6 text-[17px] font-medium">
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -255,11 +254,11 @@ export default function App() {
                   : "bg-sky-50 border-sky-200 text-sky-900"
               }`}
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Progetti hobbistici • 100% Gratuiti • Zero Pubblicità</span>
+              <Sparkles className="w-5 h-5" />
+              <span className="text-lg">Progetti indipendenti • 100% Gratuiti • Zero Pubblicità</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
               Strumenti pratici per il quotidiano, creati per passione.
             </h1>
 
@@ -663,21 +662,21 @@ export default function App() {
               </div>
 
               {SITE_CONFIG.contactEmail && (
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0 w-full sm:w-[400px]">
                   <a
                     href={`mailto:${encodeURIComponent(
                       SITE_CONFIG.contactEmail
                     )}?subject=${encodeURIComponent("Segnalazione / Consiglio - FDC Sviluppo")}`}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
                   >
-                    <Mail className="w-4 h-4" />
+                    <Mail className="w-4 h-4 shrink-0" />
                     <span>Invia segnalazione</span>
                   </a>
 
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className={`inline-flex items-center gap-2 px-4 py-3 rounded-xl border font-semibold text-sm transition ${
+                    className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border font-semibold text-sm transition ${
                       darkMode
                         ? "bg-slate-800 hover:bg-slate-700 text-slate-100 border-slate-700"
                         : "bg-white hover:bg-slate-100 text-slate-900 border-slate-300"
@@ -685,12 +684,12 @@ export default function App() {
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="w-4 h-4 text-emerald-400" />
+                        <Check className="w-4 h-4 shrink-0 text-emerald-400" />
                         <span>Copiata!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-4 h-4" />
+                        <Copy className="w-4 h-4 shrink-0" />
                         <span>Copia email</span>
                       </>
                     )}

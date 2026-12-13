@@ -1,6 +1,6 @@
 export const SITE_CONFIG = {
   brandName: "FDC Sviluppo",
-  tagline: "Utility amatoriali per Android e PC, gratuite, leggere e senza pubblicità.",
+  tagline: "Applicazioni indipendenti per Android e Windows, pensate per essere utili, semplici e trasparenti. Software gratuito, senza pubblicità e rispettoso della privacy.",
   donateUrl: "https://www.paypal.com/paypalme/fdcsviluppo",
   kofiUrl: "https://ko-fi.com/fdcsviluppo",
   githubProfile: "https://github.com/fdcsviluppo",
@@ -93,9 +93,9 @@ export const APPS_CATALOG = [
     iconAlt: "Icona di FDC Scanner",
     category: "android",
     status: "Disponibile",
-    version: "1.3.0",
-    updatedAt: "Novembre 2026",
-    size: "~24 MB",
+    version: "1.4.0",
+    updatedAt: "Dicembre 2026",
+    size: "7.38 MB",
     platformLabel: "Android (APK)",
     shortDescription:
       "Scanner portatile per documenti: acquisisci, raddrizza automaticamente i bordi, estrai il testo offline (OCR) ed esporta in PDF multi-pagina o immagini ad alta qualità.",
@@ -120,7 +120,7 @@ export const APPS_CATALOG = [
       },
     ],
     downloadUrl:
-      "https://github.com/fdcsviluppo/fdc-releases/releases/download/scanner-v1.3.0/FDC_Scanner_V1_3.apk",
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/scanner-v1.4.0/FDC_Scanner_V1_4.apk",
     versionJsonUrl: "./versions/scanner.json",
     legalNote:
       "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. Tutta l'elaborazione delle immagini, l'OCR e la generazione dei PDF avvengono esclusivamente in locale sul tuo dispositivo. Nessun file viene raccolto o trasmesso.",

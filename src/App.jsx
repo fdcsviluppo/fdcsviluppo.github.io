@@ -268,9 +268,10 @@ export default function App() {
               }`}
             >
               {SITE_CONFIG.tagline} Scarica direttamente le ultime versioni di{" "}
-              <strong>FDC Meteo Hub</strong>, <strong>FDC Scanner</strong>,{" "}
-              <strong>FDC Awake</strong> e <strong>FDC PDF Utility</strong>, scopri le funzionalità
-              e resta aggiornato sulle nuove uscite.
+              <strong>FDC Wallet</strong>, <strong>FDC Meteo Hub</strong>,{" "}
+              <strong>FDC Scanner</strong>, <strong>FDC Awake</strong> e{" "}
+              <strong>FDC PDF Utility</strong>, scopri le funzionalità e resta aggiornato sulle nuove
+              uscite.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -827,9 +828,9 @@ export default function App() {
                     </p>
                     <p>
                       L&apos;autore non potrà in alcun caso essere ritenuto responsabile per eventuali
-                      danni diretti o indiretti, perdite di dati, malfunzionamenti del programma o
-                      decisioni assunte dall&apos;utente sulla base delle informazioni o degli
-                      strumenti forniti.
+                      danni diretti o indiretti, perdite di dati, malfunzionamenti del programma,
+                      notifiche mancate o ritardate o decisioni assunte dall&apos;utente sulla base
+                      delle informazioni o degli strumenti forniti.
                     </p>
                   </div>
                 )}
@@ -882,6 +883,11 @@ export default function App() {
                       Aeronautica Militare, ARPA regionali). Non utilizzare l&apos;app per pianificare
                       attività critiche per la sicurezza personale, la navigazione o la protezione di
                       beni.
+                    </p>
+                    <p>
+                      L&apos;autore non risponde in alcun modo di notifiche mancate, ritardate o
+                      soppresse da impostazioni Android/Windows, ottimizzazioni batteria, permessi o
+                      interruzioni di rete.
                     </p>
                   </div>
                 )}
@@ -1033,6 +1039,54 @@ export default function App() {
                       Se lo utilizzi su un PC aziendale o di lavoro, attieniti sempre alle policy
                       interne; quando ti allontani dal computer, blocca manualmente lo schermo con{" "}
                       <strong>Win + L</strong> oppure metti l&apos;applicazione in pausa.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* 6. FDC Wallet */}
+              <div
+                className={`rounded-xl border overflow-hidden ${
+                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={openFaq === 5}
+                  onClick={() => setOpenFaq(openFaq === 5 ? -1 : 5)}
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Smartphone
+                      className={`w-4 h-4 shrink-0 ${
+                        darkMode ? "text-indigo-400" : "text-indigo-700"
+                      }`}
+                    />
+                    <span>6. Privacy, sicurezza e notifiche per FDC Wallet (Android)</span>
+                  </span>
+                  {openFaq === 5 ? (
+                    <ChevronUp className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 shrink-0" />
+                  )}
+                </button>
+                {openFaq === 5 && (
+                  <div
+                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                      darkMode
+                        ? "text-slate-300 border-slate-800"
+                        : "text-slate-700 border-slate-200"
+                    }`}
+                  >
+                    <p>
+                      <strong>FDC Wallet</strong> archivia tessere, documenti, PIN e backup cifrati
+                      (<strong>.fdcw</strong>) esclusivamente in locale sul dispositivo, senza
+                      account né invio a server esterni.
+                    </p>
+                    <p>
+                      Il PIN a 6 cifre e le password dei backup non sono recuperabili; l&apos;autore
+                      non è responsabile di perdite di dati dovute a dimenticanza delle credenziali o
+                      a notifiche di scadenza mancate o ritardate dal sistema operativo.
                     </p>
                   </div>
                 )}

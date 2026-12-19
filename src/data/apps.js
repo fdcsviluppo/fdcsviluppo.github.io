@@ -1,6 +1,7 @@
 export const SITE_CONFIG = {
   brandName: "FDC Sviluppo",
-  tagline: "Applicazioni indipendenti per Android e Windows, pensate per essere utili, semplici e trasparenti. Software gratuito, senza pubblicità e rispettoso della privacy.",
+  tagline:
+    "Applicazioni indipendenti per Android e Windows, pensate per essere utili, semplici e trasparenti. Software gratuito, senza pubblicità e rispettoso della privacy.",
   donateUrl: "https://www.paypal.com/paypalme/fdcsviluppo",
   kofiUrl: "https://ko-fi.com/fdcsviluppo",
   githubProfile: "https://github.com/fdcsviluppo",
@@ -8,6 +9,45 @@ export const SITE_CONFIG = {
 };
 
 export const APPS_CATALOG = [
+  {
+    id: "fdc-wallet-android",
+    name: "FDC Wallet per Android",
+    iconUrl: "./fdc-wallet.png",
+    iconAlt: "Icona di FDC Wallet",
+    category: "android",
+    status: "Disponibile",
+    version: "1.0",
+    updatedAt: "Dicembre 2026",
+    size: "80.5 MB",
+    platformLabel: "Android (APK)",
+    shortDescription:
+      "Portafoglio digitale locale per carte fedeltà e documenti d'identità (carta d'identità, patente, tessera sanitaria) 100% offline, con scansione codici a barre, OCR, PIN/biometria e backup cifrato .fdcw.",
+    features: [
+      "Gestione tessere fedeltà con scansione codici, importazione screenshot, fronte/retro e ordinamento",
+      "Archivio documenti con scansione OCR, avvisi di scadenza personalizzabili e foto fronte/retro",
+      "Sicurezza locale con PIN a 6 cifre (non recuperabile), blocco app e impronta/volto",
+      "Backup cifrato (.fdcw) con password e funzione di eliminazione completa dei dati",
+    ],
+    screenshots: [
+      {
+        src: "./screenshots/wallet-1.png",
+        alt: "FDC Wallet: schermata principale Tessere con importazione screenshot e aggiunta tessera",
+      },
+      {
+        src: "./screenshots/wallet-2.png",
+        alt: "FDC Wallet: schermata Nuova tessera con scansione codice a barre, colore e foto fronte/retro",
+      },
+      {
+        src: "./screenshots/wallet-3.png",
+        alt: "FDC Wallet: impostazioni di sicurezza, avvisi scadenza a 30 giorni e backup cifrato .fdcw",
+      },
+    ],
+
+    downloadUrl:
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/wallet-v1.0.0/FDC_Wallet_V1.0.apk",
+    legalNote:
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), 100% locale e senza server esterni. Il PIN a 6 cifre e le password dei backup (.fdcw) non sono recuperabili; conserva sempre una copia di sicurezza dei documenti originali e l'autore non risponde di notifiche di scadenza mancate o ritardate dal dispositivo.",
+  },
   {
     id: "fdc-meteo-hub",
     name: "FDC Meteo Hub per Android",
@@ -45,7 +85,7 @@ export const APPS_CATALOG = [
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v2.0.0/FDC_Meteo_Hub_V2.0.apk",
     versionJsonUrl: "./versions/meteo-hub.json",
     legalNote:
-      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Non sostituiscono i bollettini ufficiali; l'autore non risponde di notifiche mancate, ritardate o bloccate da OS, risparmio energetico o rete.",
   },
   {
     id: "fdc-meteo-hub-windows",
@@ -84,7 +124,7 @@ export const APPS_CATALOG = [
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo_win_v.1.0/FDC_Meteo_Hub_Setup_v1.0.exe",
     legalNote:
-      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo, radar e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile, Windy). Hanno scopo puramente informativo e non sostituiscono i bollettini ufficiali delle autorità competenti.",
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo, radar e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile, Windy). Non sostituiscono i bollettini ufficiali; l'autore non risponde di notifiche mancate o ritardate.",
   },
   {
     id: "fdc-scanner",

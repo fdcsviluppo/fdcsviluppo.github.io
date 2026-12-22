@@ -5,6 +5,8 @@ export const SITE_CONFIG = {
   donateUrl: "https://www.paypal.com/paypalme/fdcsviluppo",
   kofiUrl: "https://ko-fi.com/fdcsviluppo",
   githubProfile: "https://github.com/fdcsviluppo",
+  facebookUrl: "https://www.facebook.com/fdc.sviluppo/",
+  youtubeUrl: "https://www.youtube.com/@fdcsviluppo",
   contactEmail: "fildek83@gmail.com",
 };
 

@@ -24,6 +24,8 @@ import {
   MessageSquarePlus,
   Copy,
   Check,
+  Share2,
+  PlayCircle,
 } from "lucide-react";
 import { SITE_CONFIG, APPS_CATALOG } from "./data/apps";
 
@@ -650,6 +652,15 @@ export default function App() {
                   indica nell&apos;email il <strong>nome dell&apos;app</strong>, la{" "}
                   <strong>versione</strong> e il <strong>sistema/dispositivo</strong>.
                 </p>
+                <p
+                  className={`mt-2.5 text-sm leading-relaxed ${
+                    darkMode ? "text-slate-300" : "text-slate-700"
+                  }`}
+                >
+                  Seguimi sulla pagina <strong>Facebook</strong> e iscriviti al canale{" "}
+                  <strong>YouTube</strong> per non perdere le nuove uscite, i video dimostrativi e
+                  gli aggiornamenti dei programmi.
+                </p>
                 {SITE_CONFIG.contactEmail && (
                   <p
                     className={`mt-3 text-xs sm:text-sm font-medium ${
@@ -662,41 +673,79 @@ export default function App() {
                 )}
               </div>
 
-              {SITE_CONFIG.contactEmail && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0 w-full sm:w-[400px]">
-                  <a
-                    href={`mailto:${encodeURIComponent(
-                      SITE_CONFIG.contactEmail
-                    )}?subject=${encodeURIComponent("Segnalazione / Consiglio - FDC Sviluppo")}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
-                  >
-                    <Mail className="w-4 h-4 shrink-0" />
-                    <span>Invia segnalazione</span>
-                  </a>
+              <div className="flex flex-col gap-3 shrink-0 w-full sm:w-[400px]">
+                {SITE_CONFIG.contactEmail && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a
+                      href={`mailto:${encodeURIComponent(
+                        SITE_CONFIG.contactEmail
+                      )}?subject=${encodeURIComponent("Segnalazione / Consiglio - FDC Sviluppo")}`}
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
+                    >
+                      <Mail className="w-4 h-4 shrink-0" />
+                      <span>Invia segnalazione</span>
+                    </a>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border font-semibold text-sm transition ${
-                      darkMode
-                        ? "bg-slate-800 hover:bg-slate-700 text-slate-100 border-slate-700"
-                        : "bg-white hover:bg-slate-100 text-slate-900 border-slate-300"
-                    }`}
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="w-4 h-4 shrink-0 text-emerald-400" />
-                        <span>Copiata!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-4 h-4 shrink-0" />
-                        <span>Copia email</span>
-                      </>
-                    )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border font-semibold text-sm transition ${
+                        darkMode
+                          ? "bg-slate-800 hover:bg-slate-700 text-slate-100 border-slate-700"
+                          : "bg-white hover:bg-slate-100 text-slate-900 border-slate-300"
+                      }`}
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-4 h-4 shrink-0 text-emerald-400" />
+                          <span>Copiata!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4 shrink-0" />
+                          <span>Copia email</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {SITE_CONFIG.facebookUrl && (
+                    <a
+                      href={SITE_CONFIG.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-semibold text-sm transition ${
+                        darkMode
+                          ? "bg-slate-800/80 hover:bg-slate-800 text-sky-300 border-sky-500/35"
+                          : "bg-white hover:bg-sky-50 text-sky-900 border-sky-300"
+                      }`}
+                    >
+                      <Share2 className="w-4 h-4 shrink-0" />
+                      <span>Pagina Facebook</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                    </a>
+                  )}
+
+                  {SITE_CONFIG.youtubeUrl && (
+                    <a
+                      href={SITE_CONFIG.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-semibold text-sm transition ${
+                        darkMode
+                          ? "bg-slate-800/80 hover:bg-slate-800 text-rose-300 border-rose-500/35"
+                          : "bg-white hover:bg-rose-50 text-rose-900 border-rose-300"
+                      }`}
+                    >
+                      <PlayCircle className="w-4 h-4 shrink-0" />
+                      <span>Canale YouTube</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                    </a>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </section>
@@ -1104,11 +1153,52 @@ export default function App() {
             : "border-slate-200 bg-slate-100 text-slate-700"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName} — Progetto amatoriale indipendente.
-          </p>
-          <p>Nessun cookie di profilazione • Nessuna pubblicità</p>
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <p>
+              © {new Date().getFullYear()} {SITE_CONFIG.brandName} — Progetto amatoriale indipendente.
+            </p>
+            <p>Nessun cookie di profilazione • Nessuna pubblicità</p>
+          </div>
+
+          <div
+            className={`pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left ${
+              darkMode ? "border-slate-800/80" : "border-slate-200"
+            }`}
+          >
+            <p>
+              Iscriviti alla pagina Facebook e segui il canale YouTube per non perdere le nuove uscite
+              e gli aggiornamenti dei programmi.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 shrink-0 font-medium">
+              {SITE_CONFIG.facebookUrl && (
+                <a
+                  href={SITE_CONFIG.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 underline-offset-4 hover:underline ${
+                    darkMode ? "text-sky-300 hover:text-sky-200" : "text-sky-800 hover:text-sky-950"
+                  }`}
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Facebook</span>
+                </a>
+              )}
+              {SITE_CONFIG.youtubeUrl && (
+                <a
+                  href={SITE_CONFIG.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 underline-offset-4 hover:underline ${
+                    darkMode ? "text-rose-300 hover:text-rose-200" : "text-rose-800 hover:text-rose-950"
+                  }`}
+                >
+                  <PlayCircle className="w-3.5 h-3.5" />
+                  <span>YouTube</span>
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </footer>
 

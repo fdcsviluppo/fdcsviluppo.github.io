@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Smartphone,
   Monitor,
@@ -26,10 +26,18 @@ import {
   Check,
   Share2,
   PlayCircle,
+  Globe,
 } from "lucide-react";
 import { SITE_CONFIG, APPS_CATALOG } from "./data/apps";
+import {
+  SUPPORTED_LANGUAGES,
+  detectInitialLanguage,
+  UI_TRANSLATIONS,
+  APP_TRANSLATIONS,
+} from "./data/translations";
 
 export default function App() {
+  const [lang, setLang] = useState(() => detectInitialLanguage());
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [openFaq, setOpenFaq] = useState(0);
   const [lightboxImage, setLightboxImage] = useState(null);
@@ -37,12 +45,39 @@ export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.it;
+
+  useEffect(() => {
+    document.documentElement.lang = t.htmlLang;
+    try {
+      window.localStorage.setItem("fdc_lang", lang);
+    } catch {
+      // Ignora errori di accesso a localStorage
+    }
+  }, [lang, t.htmlLang]);
+
   const hasWindowsApps = APPS_CATALOG.some((app) => app.category === "windows");
+
+  const localizedApps = APPS_CATALOG.map((app) => {
+    const tr = lang === "it" ? null : APP_TRANSLATIONS[app.id]?.[lang];
+    if (!tr) return app;
+    const translatedScreenshots = app.screenshots?.map((shot, idx) => {
+      const baseShot =
+        typeof shot === "string" ? { src: shot, alt: `${app.name} - ${idx + 1}` } : shot;
+      const alt = tr.screenshotAlts?.[idx] || baseShot.alt;
+      return { ...baseShot, alt };
+    });
+    return {
+      ...app,
+      ...tr,
+      ...(translatedScreenshots ? { screenshots: translatedScreenshots } : {}),
+    };
+  });
 
   const filteredApps =
     selectedCategory === "all"
-      ? APPS_CATALOG
-      : APPS_CATALOG.filter((app) => app.category === selectedCategory);
+      ? localizedApps
+      : localizedApps.filter((app) => app.category === selectedCategory);
 
   const handleCopyEmail = async () => {
     if (!SITE_CONFIG.contactEmail) return;
@@ -56,25 +91,10 @@ export default function App() {
   };
 
   const navLinks = [
-    { href: "#applicazioni", label: "Applicazioni" },
-    { href: "#come-installare", label: "Come installare" },
-    { href: "#contatti", label: "Segnalazioni" },
-    { href: "#note-legali", label: "Note Legali & Privacy" },
-  ];
-
-  const installSteps = [
-    {
-      title: "1. Scarica il file di installazione",
-      desc: "Premi il pulsante 'Scarica APK' per le app Android oppure 'Scarica EXE' / 'Scarica Installer' per i programmi Windows. Il browser scaricherà il file direttamente sul tuo dispositivo.",
-    },
-    {
-      title: "2. Autorizza l'avvio o l'installazione",
-      desc: "Su Android apri il file APK e, se richiesto, consenti l'installazione da questa fonte. Su Windows, per installer o eseguibili non firmati SmartScreen potrebbe mostrare un avviso ('Ulteriori informazioni' > 'Esegui comunque').",
-    },
-    {
-      title: "3. Completa l'uso e aggiorna in futuro",
-      desc: "Su Android conferma 'Installa' (gli aggiornamenti si installano sopra la versione esistente); su Windows segui la procedura guidata dell'installer oppure avvia direttamente l'eseguibile nella system tray.",
-    },
+    { href: "#applicazioni", label: t.nav.apps },
+    { href: "#come-installare", label: t.nav.install },
+    { href: "#contatti", label: t.nav.contact },
+    { href: "#note-legali", label: t.nav.legal },
   ];
 
   const getFallbackIcon = (app) => {
@@ -89,6 +109,15 @@ export default function App() {
     }
     return <Smartphone className={`w-7 h-7 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />;
   };
+
+  const faqIcons = [
+    <AlertTriangle key="0" className={`w-4 h-4 shrink-0 ${darkMode ? "text-amber-400" : "text-amber-700"}`} />,
+    <CloudSun key="1" className={`w-4 h-4 shrink-0 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />,
+    <ShieldCheck key="2" className={`w-4 h-4 shrink-0 ${darkMode ? "text-emerald-400" : "text-emerald-700"}`} />,
+    <FileText key="3" className={`w-4 h-4 shrink-0 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />,
+    <Monitor key="4" className={`w-4 h-4 shrink-0 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />,
+    <Smartphone key="5" className={`w-4 h-4 shrink-0 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />,
+  ];
 
   return (
     <div
@@ -115,7 +144,7 @@ export default function App() {
             />
           </a>
 
-          <nav aria-label="Navigazione principale" className="hidden md:flex items-center gap-6 text-[17px] font-medium">
+          <nav aria-label={t.nav.mainNavLabel} className="hidden md:flex items-center gap-6 text-[17px] font-medium">
             {navLinks.map((item) => (
               <a
                 key={item.href}
@@ -128,11 +157,41 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <label className="sr-only" htmlFor="lang-select">
+              {t.nav.langLabel}
+            </label>
+            <div
+              className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold ${
+                darkMode
+                  ? "bg-slate-900 border-slate-700 text-slate-100"
+                  : "bg-slate-100 border-slate-300 text-slate-900"
+              }`}
+            >
+              <Globe className="w-4 h-4 shrink-0 opacity-80" />
+              <select
+                id="lang-select"
+                value={lang}
+                onChange={(e) => setLang(e.target.value)}
+                aria-label={t.nav.langLabel}
+                className="bg-transparent focus:outline-none cursor-pointer font-semibold"
+              >
+                {SUPPORTED_LANGUAGES.map((item) => (
+                  <option
+                    key={item.code}
+                    value={item.code}
+                    className={darkMode ? "bg-slate-900 text-slate-100" : "bg-white text-slate-900"}
+                  >
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <button
               type="button"
               onClick={() => setDarkMode((prev) => !prev)}
-              aria-label={darkMode ? "Passa al tema chiaro" : "Passa al tema scuro"}
-              title={darkMode ? "Passa al tema chiaro" : "Passa al tema scuro"}
+              aria-label={darkMode ? t.nav.themeLight : t.nav.themeDark}
+              title={darkMode ? t.nav.themeLight : t.nav.themeDark}
               className={`p-2 rounded-xl border transition ${
                 darkMode
                   ? "bg-slate-900 border-slate-700 text-amber-300 hover:bg-slate-800"
@@ -144,20 +203,20 @@ export default function App() {
 
             <a
               href="#supporta-progetto"
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition ${
+              className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition ${
                 darkMode
                   ? "bg-amber-500/15 text-amber-200 border-amber-500/35 hover:bg-amber-500/25"
                   : "bg-amber-100 text-amber-950 border-amber-300 hover:bg-amber-200"
               }`}
             >
               <Coffee className="w-4 h-4" />
-              <span>Supporta il progetto</span>
+              <span>{t.nav.support}</span>
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Apri menu di navigazione"
+              aria-label={t.nav.menuOpen}
               title="Menu"
               className={`md:hidden p-2 rounded-xl border transition ${
                 darkMode
@@ -176,7 +235,7 @@ export default function App() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Menu laterale"
+          aria-label={t.nav.mobileMenuLabel}
           onClick={() => setMobileMenuOpen(false)}
           className="fixed inset-0 z-50 md:hidden bg-black/70 backdrop-blur-xs flex justify-end"
         >
@@ -194,7 +253,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Chiudi menu"
+                  aria-label={t.nav.menuClose}
                   className={`p-2 rounded-xl border ${
                     darkMode
                       ? "bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800"
@@ -205,7 +264,7 @@ export default function App() {
                 </button>
               </div>
 
-              <nav aria-label="Menu mobile" className="mt-4 flex flex-col gap-1.5">
+              <nav aria-label={t.nav.mobileNavLabel} className="mt-4 flex flex-col gap-1.5">
                 {navLinks.map((item) => (
                   <a
                     key={item.href}
@@ -234,7 +293,7 @@ export default function App() {
                 }`}
               >
                 <Coffee className="w-4 h-4" />
-                <span>Supporta il progetto</span>
+                <span>{t.nav.support}</span>
               </a>
             </div>
           </aside>
@@ -257,11 +316,11 @@ export default function App() {
               }`}
             >
               <Sparkles className="w-5 h-5" />
-              <span className="text-lg">Progetti indipendenti • 100% Gratuiti • Zero Pubblicità</span>
+              <span className="text-lg">{t.hero.badge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight max-w-3xl mx-auto leading-tight">
-              Strumenti pratici per il quotidiano, creati per passione.
+              {t.hero.title}
             </h1>
 
             <p
@@ -269,11 +328,10 @@ export default function App() {
                 darkMode ? "text-slate-300" : "text-slate-700"
               }`}
             >
-              {SITE_CONFIG.tagline} Scarica direttamente le ultime versioni di{" "}
-              <strong>FDC Wallet</strong>, <strong>FDC Meteo Hub</strong>,{" "}
-              <strong>FDC Scanner</strong>, <strong>FDC Awake</strong> e{" "}
-              <strong>FDC PDF Utility</strong>, scopri le funzionalità e resta aggiornato sulle nuove
-              uscite.
+              {t.hero.tagline} {t.hero.leadBefore} <strong>FDC Wallet</strong>,{" "}
+              <strong>FDC Meteo Hub</strong>, <strong>FDC Scanner</strong>,{" "}
+              <strong>FDC Awake</strong> e <strong>FDC PDF Utility</strong>
+              {t.hero.leadAfter}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -281,7 +339,7 @@ export default function App() {
                 href="#applicazioni"
                 className="px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold transition shadow-sm"
               >
-                Esplora le App
+                {t.hero.ctaApps}
               </a>
               <a
                 href="#come-installare"
@@ -291,7 +349,7 @@ export default function App() {
                     : "bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-300"
                 }`}
               >
-                Guida all&apos;installazione
+                {t.hero.ctaInstall}
               </a>
             </div>
           </div>
@@ -301,15 +359,15 @@ export default function App() {
         <section id="applicazioni" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold">Le mie Applicazioni</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold">{t.appsSection.title}</h2>
               <p className={`mt-1 text-sm sm:text-base ${darkMode ? "text-slate-300" : "text-slate-700"}`}>
-                Sviluppate a titolo amatoriale, senza tracciamento e con aggiornamenti diretti.
+                {t.appsSection.subtitle}
               </p>
             </div>
 
             <div
               role="group"
-              aria-label="Filtra applicazioni per piattaforma"
+              aria-label={t.appsSection.filterLabel}
               className={`inline-flex p-1 rounded-xl border self-start ${
                 darkMode ? "bg-slate-900 border-slate-800" : "bg-slate-100 border-slate-300"
               }`}
@@ -327,7 +385,7 @@ export default function App() {
                     : "text-slate-700 hover:text-slate-950"
                 }`}
               >
-                Tutte ({APPS_CATALOG.length})
+                {t.appsSection.all} ({APPS_CATALOG.length})
               </button>
               <button
                 type="button"
@@ -343,7 +401,7 @@ export default function App() {
                 }`}
               >
                 <Smartphone className="w-4 h-4" />
-                Android
+                {t.appsSection.android}
               </button>
               {hasWindowsApps ? (
                 <button
@@ -360,7 +418,7 @@ export default function App() {
                   }`}
                 >
                   <Monitor className="w-4 h-4" />
-                  PC Windows
+                  {t.appsSection.windows}
                 </button>
               ) : (
                 <span
@@ -370,13 +428,13 @@ export default function App() {
                   }`}
                 >
                   <Monitor className="w-4 h-4" />
-                  PC (In arrivo)
+                  {t.appsSection.windowsComingSoon}
                 </span>
               )}
             </div>
           </div>
 
-          {/* GRIGLIA SCHEDE APP (3 COLONNE SU DESKTOP LARGO) */}
+          {/* GRIGLIA SCHEDE APP */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {filteredApps.map((app) => {
               const isWindowsApp = app.category === "windows";
@@ -400,11 +458,11 @@ export default function App() {
                           {app.iconUrl ? (
                             <img
                               src={app.iconUrl}
-                              alt={app.iconAlt || `Icona di ${app.name}`}
+                              alt={app.iconAlt || app.name}
                               onClick={() =>
                                 setLightboxImage({
                                   src: app.iconUrl,
-                                  alt: app.iconAlt || `Icona di ${app.name}`,
+                                  alt: app.iconAlt || app.name,
                                   isWide: false,
                                 })
                               }
@@ -466,16 +524,13 @@ export default function App() {
                       ))}
                     </ul>
 
-                    {/* ANTEPRIMA SCREENSHOT */}
                     {app.screenshots && app.screenshots.length > 0 ? (
                       <div className="mt-4">
                         <div className="grid grid-cols-3 gap-2">
                           {app.screenshots.map((shot, idx) => {
                             const src = typeof shot === "string" ? shot : shot.src;
                             const alt =
-                              typeof shot === "string"
-                                ? `${app.name} - Schermata ${idx + 1}`
-                                : shot.alt;
+                              typeof shot === "string" ? `${app.name} - ${idx + 1}` : shot.alt;
                             return (
                               <button
                                 key={idx}
@@ -494,7 +549,7 @@ export default function App() {
                                     ? "border-slate-700 bg-slate-950"
                                     : "border-slate-300 bg-slate-100"
                                 }`}
-                                title="Clicca per ingrandire"
+                                title={t.appsSection.zoomTitle}
                               >
                                 <img
                                   src={src}
@@ -512,7 +567,7 @@ export default function App() {
                             darkMode ? "text-slate-300" : "text-slate-600"
                           }`}
                         >
-                          Clicca su una schermata per ingrandirla
+                          {t.appsSection.clickToZoom}
                         </p>
                       </div>
                     ) : (
@@ -524,7 +579,7 @@ export default function App() {
                         }`}
                       >
                         <ImageIcon className="w-4 h-4 shrink-0" />
-                        <span>Anteprime schermate disponibili a breve</span>
+                        <span>{t.appsSection.shotsSoon}</span>
                       </div>
                     )}
 
@@ -547,8 +602,12 @@ export default function App() {
                     }`}
                   >
                     <div className={`text-xs ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
-                      <div>Aggiornata: {app.updatedAt}</div>
-                      <div>Dimensione: {app.size}</div>
+                      <div>
+                        {t.appsSection.updatedLabel}: {app.updatedAt}
+                      </div>
+                      <div>
+                        {t.appsSection.sizeLabel}: {app.size}
+                      </div>
                     </div>
 
                     <a
@@ -556,7 +615,7 @@ export default function App() {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition shadow-xs shrink-0"
                     >
                       <Download className="w-4 h-4" />
-                      <span>{app.downloadLabel || "Scarica APK"}</span>
+                      <span>{app.downloadLabel || t.appsSection.defaultDownload}</span>
                     </a>
                   </div>
                 </article>
@@ -579,22 +638,19 @@ export default function App() {
               }`}
             >
               <HelpCircle className="w-4 h-4" />
-              <span>Guida rapida</span>
+              <span>{t.install.eyebrow}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold">
-              Come installare o avviare APK e file EXE
-            </h2>
+            <h2 className="text-2xl sm:text-3xl font-bold">{t.install.title}</h2>
             <p
               className={`mt-1.5 text-sm sm:text-base max-w-2xl leading-relaxed ${
                 darkMode ? "text-slate-300" : "text-slate-700"
               }`}
             >
-              Poiché questi strumenti sono progetti hobbistici distribuiti direttamente, Android e
-              Windows possono richiedere una semplice conferma manuale la prima volta.
+              {t.install.subtitle}
             </p>
 
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-              {installSteps.map((step, index) => (
+              {t.install.steps.map((step, index) => (
                 <div
                   key={index}
                   className={`rounded-2xl border p-5 ${
@@ -637,29 +693,31 @@ export default function App() {
                   }`}
                 >
                   <MessageSquarePlus className="w-4 h-4" />
-                  <span>Segnalazioni e consigli</span>
+                  <span>{t.contact.eyebrow}</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold">
-                  Hai trovato un bug o hai un suggerimento?
-                </h2>
+                <h2 className="text-xl sm:text-2xl font-bold">{t.contact.title}</h2>
                 <p
                   className={`mt-2 text-sm sm:text-base leading-relaxed ${
                     darkMode ? "text-slate-300" : "text-slate-700"
                   }`}
                 >
-                  Scrivimi direttamente per segnalare malfunzionamenti, proporre nuove funzionalità o
-                  condividere idee per migliorare le app. Per aiutarmi a risolvere più in fretta,
-                  indica nell&apos;email il <strong>nome dell&apos;app</strong>, la{" "}
-                  <strong>versione</strong> e il <strong>sistema/dispositivo</strong>.
+                  {t.contact.body1Before}
+                  <strong>{t.contact.appName}</strong>
+                  {t.contact.mid}
+                  <strong>{t.contact.version}</strong>
+                  {t.contact.end}
+                  <strong>{t.contact.device}</strong>.
                 </p>
                 <p
                   className={`mt-2.5 text-sm leading-relaxed ${
                     darkMode ? "text-slate-300" : "text-slate-700"
                   }`}
                 >
-                  Seguimi sulla pagina <strong>Facebook</strong> e iscriviti al canale{" "}
-                  <strong>YouTube</strong> per non perdere le nuove uscite, i video dimostrativi e
-                  gli aggiornamenti dei programmi.
+                  {t.contact.body2Before}
+                  <strong>Facebook</strong>
+                  {t.contact.body2Mid}
+                  <strong>YouTube</strong>
+                  {t.contact.body2End}
                 </p>
                 {SITE_CONFIG.contactEmail && (
                   <p
@@ -667,7 +725,7 @@ export default function App() {
                       darkMode ? "text-slate-300" : "text-slate-700"
                     }`}
                   >
-                    Indirizzo diretto:{" "}
+                    {t.contact.directEmail}{" "}
                     <span className="font-mono font-semibold">{SITE_CONFIG.contactEmail}</span>
                   </p>
                 )}
@@ -679,11 +737,11 @@ export default function App() {
                     <a
                       href={`mailto:${encodeURIComponent(
                         SITE_CONFIG.contactEmail
-                      )}?subject=${encodeURIComponent("Segnalazione / Consiglio - FDC Sviluppo")}`}
+                      )}?subject=${encodeURIComponent(t.contact.mailSubject)}`}
                       className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm transition shadow-xs"
                     >
                       <Mail className="w-4 h-4 shrink-0" />
-                      <span>Invia segnalazione</span>
+                      <span>{t.contact.sendReport}</span>
                     </a>
 
                     <button
@@ -698,12 +756,12 @@ export default function App() {
                       {copiedEmail ? (
                         <>
                           <Check className="w-4 h-4 shrink-0 text-emerald-400" />
-                          <span>Copiata!</span>
+                          <span>{t.contact.copied}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-4 h-4 shrink-0" />
-                          <span>Copia email</span>
+                          <span>{t.contact.copyEmail}</span>
                         </>
                       )}
                     </button>
@@ -723,7 +781,7 @@ export default function App() {
                       }`}
                     >
                       <Share2 className="w-4 h-4 shrink-0" />
-                      <span>Pagina Facebook</span>
+                      <span>{t.contact.facebook}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
                     </a>
                   )}
@@ -740,7 +798,7 @@ export default function App() {
                       }`}
                     >
                       <PlayCircle className="w-4 h-4 shrink-0" />
-                      <span>Canale YouTube</span>
+                      <span>{t.contact.youtube}</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
                     </a>
                   )}
@@ -766,20 +824,20 @@ export default function App() {
                 }`}
               >
                 <Coffee className="w-4 h-4" />
-                <span>Supporta il progetto</span>
+                <span>{t.support.eyebrow}</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold">
-                Ti è tornata utile una delle mie app?
-              </h2>
+              <h2 className="text-xl sm:text-2xl font-bold">{t.support.title}</h2>
               <p
                 className={`mt-2 text-sm sm:text-base leading-relaxed ${
                   darkMode ? "text-slate-200" : "text-slate-800"
                 }`}
               >
-                Tutte le applicazioni su <strong>{SITE_CONFIG.brandName}</strong> sono sviluppate nel
-                tempo libero, completamente gratuite e prive di pubblicità. Se vuoi offrire un
-                caffè simbolico per sostenere lo sviluppo di nuove funzioni, puoi farlo su{" "}
-                <strong>Ko-fi</strong> oppure tramite <strong>PayPal.me</strong>.
+                {t.support.bodyBefore}
+                <strong>{SITE_CONFIG.brandName}</strong>
+                {t.support.bodyMid}
+                <strong>Ko-fi</strong>
+                {t.support.bodyEnd}
+                <strong>PayPal.me</strong>.
               </p>
             </div>
 
@@ -792,7 +850,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition shadow-xs"
                 >
                   <Coffee className="w-4 h-4" />
-                  <span>Supporta su Ko-fi</span>
+                  <span>{t.support.kofi}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               )}
@@ -805,7 +863,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-xs"
                 >
                   <Coffee className="w-4 h-4" />
-                  <span>Dona con PayPal</span>
+                  <span>{t.support.paypal}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               )}
@@ -827,319 +885,49 @@ export default function App() {
               }`}
             >
               <Scale className="w-4 h-4" />
-              <span>Trasparenza e tutele</span>
+              <span>{t.legal.eyebrow}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold">Note Legali, Disclaimer e Privacy</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold">{t.legal.title}</h2>
 
             <div className="mt-6 space-y-3">
-              {/* 1. AS-IS */}
-              <div
-                className={`rounded-xl border overflow-hidden ${
-                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === 0}
-                  onClick={() => setOpenFaq(openFaq === 0 ? -1 : 0)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+              {t.legal.items.map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-xl border overflow-hidden ${
+                    darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
+                  }`}
                 >
-                  <span className="flex items-center gap-2.5">
-                    <AlertTriangle
-                      className={`w-4 h-4 shrink-0 ${
-                        darkMode ? "text-amber-400" : "text-amber-700"
-                      }`}
-                    />
-                    <span>
-                      1. Distribuzione amatoriale &quot;Così com&apos;è&quot; (As-Is) ed esclusione di responsabilità
+                  <button
+                    type="button"
+                    aria-expanded={openFaq === idx}
+                    onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
+                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      {faqIcons[idx]}
+                      <span>{item.title}</span>
                     </span>
-                  </span>
-                  {openFaq === 0 ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
-                  )}
-                </button>
-                {openFaq === 0 && (
-                  <div
-                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
-                      darkMode
-                        ? "text-slate-300 border-slate-800"
-                        : "text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <p>
-                      Tutti i software e le applicazioni presenti su questo sito sono progetti
-                      amatoriali sviluppati a titolo personale e hobbistico, distribuiti
-                      gratuitamente <strong>&quot;così come sono&quot; (AS-IS)</strong>, senza alcuna
-                      garanzia esplicita o implicita di continuità del servizio, assenza di bug o
-                      idoneità a scopi specifici.
-                    </p>
-                    <p>
-                      L&apos;autore non potrà in alcun caso essere ritenuto responsabile per eventuali
-                      danni diretti o indiretti, perdite di dati, malfunzionamenti del programma,
-                      notifiche mancate o ritardate o decisioni assunte dall&apos;utente sulla base
-                      delle informazioni o degli strumenti forniti.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* 2. FDC Meteo Hub */}
-              <div
-                className={`rounded-xl border overflow-hidden ${
-                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === 1}
-                  onClick={() => setOpenFaq(openFaq === 1 ? -1 : 1)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <CloudSun
-                      className={`w-4 h-4 shrink-0 ${
-                        darkMode ? "text-sky-400" : "text-sky-700"
+                    {openFaq === idx ? (
+                      <ChevronUp className="w-4 h-4 shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 shrink-0" />
+                    )}
+                  </button>
+                  {openFaq === idx && (
+                    <div
+                      className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
+                        darkMode
+                          ? "text-slate-300 border-slate-800"
+                          : "text-slate-700 border-slate-200"
                       }`}
-                    />
-                    <span>2. Avvertenze specifiche per FDC Meteo Hub e dati meteorologici</span>
-                  </span>
-                  {openFaq === 1 ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
+                    >
+                      {item.paragraphs.map((p, pIdx) => (
+                        <p key={pIdx}>{p}</p>
+                      ))}
+                    </div>
                   )}
-                </button>
-                {openFaq === 1 && (
-                  <div
-                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
-                      darkMode
-                        ? "text-slate-300 border-slate-800"
-                        : "text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <p>
-                      <strong>FDC Meteo Hub</strong> aggrega e visualizza dati provenienti da servizi
-                      e modelli meteorologici esterni pubblici (tra cui Open-Meteo e i flussi
-                      informativi del Dipartimento della Protezione Civile) sui quali l&apos;autore non
-                      esercita alcun controllo.
-                    </p>
-                    <p>
-                      Le previsioni, i modelli e gli indicatori di criticità hanno valore
-                      esclusivamente consultivo e <strong>non sostituiscono in alcun modo i bollettini
-                      ufficiali</strong> emanati dalle autorità competenti (Protezione Civile,
-                      Aeronautica Militare, ARPA regionali). Non utilizzare l&apos;app per pianificare
-                      attività critiche per la sicurezza personale, la navigazione o la protezione di
-                      beni.
-                    </p>
-                    <p>
-                      L&apos;autore non risponde in alcun modo di notifiche mancate, ritardate o
-                      soppresse da impostazioni Android/Windows, ottimizzazioni batteria, permessi o
-                      interruzioni di rete.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* 3. FDC Scanner e Privacy documenti/sito */}
-              <div
-                className={`rounded-xl border overflow-hidden ${
-                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === 2}
-                  onClick={() => setOpenFaq(openFaq === 2 ? -1 : 2)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <ShieldCheck
-                      className={`w-4 h-4 shrink-0 ${
-                        darkMode ? "text-emerald-400" : "text-emerald-700"
-                      }`}
-                    />
-                    <span>3. Privacy dei documenti (FDC Scanner), elaborazione locale e Cookie Policy</span>
-                  </span>
-                  {openFaq === 2 ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
-                  )}
-                </button>
-                {openFaq === 2 && (
-                  <div
-                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
-                      darkMode
-                        ? "text-slate-300 border-slate-800"
-                        : "text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <p>
-                      <strong>Elaborazione locale su FDC Scanner:</strong> l&apos;acquisizione, il
-                      ritaglio, l&apos;OCR offline e la generazione dei PDF avvengono interamente in
-                      locale sul dispositivo Android. Nessun documento viene inviato a server esterni o
-                      raccolto dall&apos;autore.
-                    </p>
-                    <p>
-                      <strong>Privacy del sito web:</strong> questo sito è una vetrina statica che non
-                      utilizza cookie di profilazione, non integra traccianti pubblicitari e non
-                      raccoglie dati personali dei visitatori.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* 4. FDC PDF Utility */}
-              <div
-                className={`rounded-xl border overflow-hidden ${
-                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === 3}
-                  onClick={() => setOpenFaq(openFaq === 3 ? -1 : 3)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <FileText
-                      className={`w-4 h-4 shrink-0 ${
-                        darkMode ? "text-sky-400" : "text-sky-700"
-                      }`}
-                    />
-                    <span>4. Avvertenze e licenza per FDC PDF Utility (GNU AGPL-3.0)</span>
-                  </span>
-                  {openFaq === 3 ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
-                  )}
-                </button>
-                {openFaq === 3 && (
-                  <div
-                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
-                      darkMode
-                        ? "text-slate-300 border-slate-800"
-                        : "text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <p>
-                      <strong>FDC PDF Utility</strong> è distribuito gratuitamente &quot;così
-                      com&apos;è&quot; (AS-IS), senza garanzie di alcun tipo, sotto licenza{" "}
-                      <strong>GNU AGPL-3.0</strong>. Il codice sorgente è disponibile su{" "}
-                      <a
-                        href="https://github.com/fdcsviluppo/FDC-PDF-Utility"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline font-medium"
-                      >
-                        https://github.com/fdcsviluppo/FDC-PDF-Utility
-                      </a>
-                      .
-                    </p>
-                    <p>
-                      I file vengono elaborati localmente sul tuo PC; solo il traduttore scarica i
-                      modelli linguistici la prima volta che usi una coppia di lingue. Verifica sempre
-                      i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli
-                      originali e ricorda che le password dei PDF non sono recuperabili.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* 5. FDC Awake */}
-              <div
-                className={`rounded-xl border overflow-hidden ${
-                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === 4}
-                  onClick={() => setOpenFaq(openFaq === 4 ? -1 : 4)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Monitor
-                      className={`w-4 h-4 shrink-0 ${
-                        darkMode ? "text-indigo-400" : "text-indigo-700"
-                      }`}
-                    />
-                    <span>5. Avvertenze per FDC Awake (mantenimento attivo e policy aziendali)</span>
-                  </span>
-                  {openFaq === 4 ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
-                  )}
-                </button>
-                {openFaq === 4 && (
-                  <div
-                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
-                      darkMode
-                        ? "text-slate-300 border-slate-800"
-                        : "text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <p>
-                      <strong>FDC Awake</strong> funziona interamente in locale senza raccolta dati.
-                      Se lo utilizzi su un PC aziendale o di lavoro, attieniti sempre alle policy
-                      interne; quando ti allontani dal computer, blocca manualmente lo schermo con{" "}
-                      <strong>Win + L</strong> oppure metti l&apos;applicazione in pausa.
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              {/* 6. FDC Wallet */}
-              <div
-                className={`rounded-xl border overflow-hidden ${
-                  darkMode ? "border-slate-800 bg-slate-900/60" : "border-slate-200 bg-slate-50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={openFaq === 5}
-                  onClick={() => setOpenFaq(openFaq === 5 ? -1 : 5)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Smartphone
-                      className={`w-4 h-4 shrink-0 ${
-                        darkMode ? "text-indigo-400" : "text-indigo-700"
-                      }`}
-                    />
-                    <span>6. Privacy, sicurezza e notifiche per FDC Wallet (Android)</span>
-                  </span>
-                  {openFaq === 5 ? (
-                    <ChevronUp className="w-4 h-4 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 shrink-0" />
-                  )}
-                </button>
-                {openFaq === 5 && (
-                  <div
-                    className={`px-5 pb-4 text-sm leading-relaxed space-y-2 border-t pt-3 ${
-                      darkMode
-                        ? "text-slate-300 border-slate-800"
-                        : "text-slate-700 border-slate-200"
-                    }`}
-                  >
-                    <p>
-                      <strong>FDC Wallet</strong> archivia tessere, documenti, PIN e backup cifrati
-                      (<strong>.fdcw</strong>) esclusivamente in locale sul dispositivo, senza
-                      account né invio a server esterni.
-                    </p>
-                    <p>
-                      Il PIN a 6 cifre e le password dei backup non sono recuperabili; l&apos;autore
-                      non è responsabile di perdite di dati dovute a dimenticanza delle credenziali o
-                      a notifiche di scadenza mancate o ritardate dal sistema operativo.
-                    </p>
-                  </div>
-                )}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -1156,9 +944,9 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <p>
-              © {new Date().getFullYear()} {SITE_CONFIG.brandName} — Progetto amatoriale indipendente.
+              © {new Date().getFullYear()} {SITE_CONFIG.brandName} — {t.footer.rights}
             </p>
-            <p>Nessun cookie di profilazione • Nessuna pubblicità</p>
+            <p>{t.footer.privacy}</p>
           </div>
 
           <div
@@ -1166,10 +954,7 @@ export default function App() {
               darkMode ? "border-slate-800/80" : "border-slate-200"
             }`}
           >
-            <p>
-              Iscriviti alla pagina Facebook e segui il canale YouTube per non perdere le nuove uscite
-              e gli aggiornamenti dei programmi.
-            </p>
+            <p>{t.footer.follow}</p>
             <div className="flex flex-wrap items-center justify-center gap-4 shrink-0 font-medium">
               {SITE_CONFIG.facebookUrl && (
                 <a
@@ -1221,7 +1006,7 @@ export default function App() {
               type="button"
               onClick={() => setLightboxImage(null)}
               className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white flex items-center justify-center shadow-lg"
-              aria-label="Chiudi anteprima"
+              aria-label={t.appsSection.closePreview}
             >
               <X className="w-4 h-4" />
             </button>

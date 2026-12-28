@@ -36,6 +36,21 @@ import {
   APP_TRANSLATIONS,
 } from "./data/translations";
 
+const NEW_BADGE_DAYS = 10;
+
+function isNewRelease(publishedAt, days = NEW_BADGE_DAYS) {
+  if (!publishedAt) return false;
+  const parts = String(publishedAt).split("-").map(Number);
+  if (parts.length !== 3) return false;
+  const [y, m, d] = parts;
+  if (!y || !m || !d) return false;
+  const publishedUtc = Date.UTC(y, m - 1, d);
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const diffDays = (todayUtc - publishedUtc) / (1000 * 60 * 60 * 24);
+  return diffDays >= 0 && diffDays <= days;
+}
+
 export default function App() {
   const [lang, setLang] = useState(() => detectInitialLanguage());
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -56,7 +71,9 @@ export default function App() {
     }
   }, [lang, t.htmlLang]);
 
-  const hasWindowsApps = APPS_CATALOG.some((app) => app.category === "windows");
+  const androidCount = APPS_CATALOG.filter((app) => app.category === "android").length;
+  const windowsCount = APPS_CATALOG.filter((app) => app.category === "windows").length;
+  const hasWindowsApps = windowsCount > 0;
 
   const localizedApps = APPS_CATALOG.map((app) => {
     const tr = lang === "it" ? null : APP_TRANSLATIONS[app.id]?.[lang];
@@ -117,6 +134,7 @@ export default function App() {
     <FileText key="3" className={`w-4 h-4 shrink-0 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />,
     <Monitor key="4" className={`w-4 h-4 shrink-0 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />,
     <Smartphone key="5" className={`w-4 h-4 shrink-0 ${darkMode ? "text-indigo-400" : "text-indigo-700"}`} />,
+    <Sparkles key="6" className={`w-4 h-4 shrink-0 ${darkMode ? "text-sky-400" : "text-sky-700"}`} />,
   ];
 
   return (
@@ -328,9 +346,10 @@ export default function App() {
                 darkMode ? "text-slate-300" : "text-slate-700"
               }`}
             >
-              {t.hero.tagline} {t.hero.leadBefore} <strong>FDC Wallet</strong>,{" "}
-              <strong>FDC Meteo Hub</strong>, <strong>FDC Scanner</strong>,{" "}
-              <strong>FDC Awake</strong> e <strong>FDC PDF Utility</strong>
+              {t.hero.tagline} {t.hero.leadBefore} <strong>FDC Media Studio</strong>,{" "}
+              <strong>FDC Wallet</strong>, <strong>FDC Meteo Hub</strong>,{" "}
+              <strong>FDC Scanner</strong>, <strong>FDC Awake</strong> e{" "}
+              <strong>FDC PDF Utility</strong>
               {t.hero.leadAfter}
             </p>
 
@@ -401,7 +420,7 @@ export default function App() {
                 }`}
               >
                 <Smartphone className="w-4 h-4" />
-                {t.appsSection.android}
+                {t.appsSection.android} ({androidCount})
               </button>
               {hasWindowsApps ? (
                 <button
@@ -418,7 +437,7 @@ export default function App() {
                   }`}
                 >
                   <Monitor className="w-4 h-4" />
-                  {t.appsSection.windows}
+                  {t.appsSection.windows} ({windowsCount})
                 </button>
               ) : (
                 <span
@@ -496,6 +515,42 @@ export default function App() {
                           </div>
                         </div>
                       </div>
+
+                      {isNewRelease(app.publishedAt) && (
+                        <span
+                          className="relative inline-flex items-center justify-center w-12 h-12 shrink-0 select-none"
+                          title={t.appsSection?.newBadgeTitle || "Novità (pubblicata da meno di 10 giorni)"}
+                          aria-label={t.appsSection?.newBadgeTitle || "Novità (pubblicata da meno di 10 giorni)"}
+                        >
+                          <svg
+                            viewBox="0 0 64 64"
+                            className="w-full h-full drop-shadow-sm"
+                            aria-hidden="true"
+                          >
+                            <defs>
+                              <linearGradient
+                                id={`fdcNewStar-${app.id}`}
+                                x1="0%"
+                                y1="0%"
+                                x2="100%"
+                                y2="100%"
+                              >
+                                <stop offset="0%" stopColor="#ef4444" />
+                                <stop offset="100%" stopColor="#facc15" />
+                              </linearGradient>
+                            </defs>
+                            <polygon
+                              fill={`url(#fdcNewStar-${app.id})`}
+                              stroke="#fef08a"
+                              strokeWidth="2.5"
+                              points="32,2 39,13 52,9 51,22 62,29 53,39 58,52 45,52 39,63 32,54 25,63 19,52 6,52 11,39 2,29 13,22 12,9 25,13"
+                            />
+                          </svg>
+                          <span className="absolute text-[10px] font-black tracking-tight text-slate-950 -rotate-6">
+                            NEW
+                          </span>
+                        </span>
+                      )}
                     </div>
 
                     <p

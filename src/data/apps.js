@@ -12,6 +12,46 @@ export const SITE_CONFIG = {
 
 export const APPS_CATALOG = [
   {
+    id: "fdc-media-studio",
+    name: "FDC Media Studio per Windows",
+    iconUrl: "./icon.png",
+    iconAlt: "Icona di FDC Media Studio",
+    category: "windows",
+    status: "Disponibile",
+    version: "1.4.3",
+    updatedAt: "Dicembre 2026",
+    publishedAt: "2026-12-28",
+    size: "24.90 MB",
+    platformLabel: "Windows (Installer)",
+    downloadLabel: "Scarica Installer",
+    shortDescription:
+      "Suite gratuita per Windows per video e audio 100% locale: conversione in blocco, compressione con profili pronti, taglio/unione, modifica video, editor grafico, registrazione voce/musica, pulizia audio e strumenti extra.",
+    features: [
+      "Conversione video/audio (MP4, MKV, MOV, WEBM, MP3, FLAC, WAV...) con scelta risoluzione, FPS e batch",
+      "Compressione con profili WhatsApp/YouTube/Shorts o target MB, più taglio rapido senza perdita e unione",
+      "Modifica video (rotazione, ritaglio 16:9/9:16/1:1/4:5/4:3, velocità, stabilizzazione) ed editor grafico con timeline",
+      "Voce/musica, pulizia audio (estrazione, riduzione rumore, silenzi, dissolvenze), GIF, sottotitoli, filigrana e metadati",
+    ],
+    screenshots: [
+      {
+        src: "./screenshots/media1.jpg",
+        alt: "FDC Media Studio 1.4.3: scheda Converti con selezione formati video e audio e anteprima file",
+      },
+      {
+        src: "./screenshots/media2.jpeg",
+        alt: "FDC Media Studio 1.4.3: schermate Voce / Musica e Modifica video con ritaglio in proporzione",
+      },
+      {
+        src: "./screenshots/media3.jpeg",
+        alt: "FDC Media Studio 1.4.3: schermate Audio (estrazione, riduzione rumore, dissolvenze) ed Extra (GIF, sottotitoli, metadati)",
+      },
+    ],
+    downloadUrl:
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/media_studio_V1.4.3/FDC_Media_Studio_Setup_1.4.3.exe",
+    legalNote:
+      "© 2026 FDC Sviluppo. Programma gratuito fornito «così com'è» (AS-IS), senza garanzie di alcun tipo. L'elaborazione avviene interamente in locale sul tuo PC, senza caricamenti online né account; il programma crea sempre file nuovi lasciando intatti gli originali.",
+  },
+  {
     id: "fdc-wallet-android",
     name: "FDC Wallet per Android",
     iconUrl: "./fdc-wallet.png",
@@ -20,6 +60,7 @@ export const APPS_CATALOG = [
     status: "Disponibile",
     version: "1.0",
     updatedAt: "Dicembre 2026",
+    publishedAt: "Dicembre 2026",
     size: "80.5 MB",
     platformLabel: "Android (APK)",
     shortDescription:
@@ -44,7 +85,6 @@ export const APPS_CATALOG = [
         alt: "FDC Wallet: impostazioni di sicurezza, avvisi scadenza a 30 giorni e backup cifrato .fdcw",
       },
     ],
-
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/wallet-v1.0.0/FDC_Wallet_V1.0.apk",
     legalNote:
@@ -59,6 +99,7 @@ export const APPS_CATALOG = [
     status: "Disponibile",
     version: "2.0.0",
     updatedAt: "Dicembre 2026",
+    publishedAt: "Dicembre 2026",
     size: "4.16 MB",
     platformLabel: "Android (APK)",
     shortDescription:
@@ -98,6 +139,7 @@ export const APPS_CATALOG = [
     status: "Disponibile",
     version: "1.0.0",
     updatedAt: "Dicembre 2026",
+    publishedAt: "Dicembre 2026",
     size: "95.4 MB",
     platformLabel: "Windows (Installer)",
     downloadLabel: "Scarica Installer",
@@ -137,6 +179,7 @@ export const APPS_CATALOG = [
     status: "Disponibile",
     version: "1.4.0",
     updatedAt: "Dicembre 2026",
+    publishedAt: "Dicembre 2026",
     size: "7.38 MB",
     platformLabel: "Android (APK)",
     shortDescription:
@@ -176,6 +219,7 @@ export const APPS_CATALOG = [
     status: "Disponibile",
     version: "1.0.0",
     updatedAt: "Novembre 2026",
+    publishedAt: "Novembre 2026",
     size: "29.26 MB",
     platformLabel: "Windows (.exe)",
     downloadLabel: "Scarica EXE",
@@ -215,6 +259,7 @@ export const APPS_CATALOG = [
     status: "Disponibile",
     version: "2.1.0",
     updatedAt: "Dicembre 2026",
+    publishedAt: "Dicembre 2026",
     size: "288 MB",
     platformLabel: "Windows (Installer)",
     downloadLabel: "Scarica Installer",

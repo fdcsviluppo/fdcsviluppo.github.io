@@ -73,6 +73,7 @@ export const UI_TRANSLATIONS = {
       defaultDownload: "Scarica APK",
       zoomTitle: "Clicca per ingrandire",
       closePreview: "Chiudi anteprima",
+      newBadgeTitle: "Novità (pubblicata da meno di 10 giorni)",
     },
     install: {
       eyebrow: "Guida rapida",
@@ -172,6 +173,13 @@ export const UI_TRANSLATIONS = {
             "Il PIN a 6 cifre e le password dei backup non sono recuperabili; l'autore non è responsabile di perdite di dati dovute a dimenticanza delle credenziali o a notifiche di scadenza mancate o ritardate dal sistema operativo.",
           ],
         },
+        {
+          title: "7. Avvertenze e privacy per FDC Media Studio (Windows)",
+          paragraphs: [
+            'FDC Media Studio è distribuito gratuitamente "così com\'è" (AS-IS), senza garanzie di alcun tipo. Tutta l\'elaborazione di video, audio, immagini e metadati avviene in locale sul tuo PC, senza caricamenti online né account.',
+            "Il programma crea sempre file nuovi lasciando intatti gli originali; verifica comunque i risultati di conversioni, tagli, filtri e pulizia audio, e rispetta i diritti d'autore o le autorizzazioni dei contenuti multimediali che elabori.",
+          ],
+        },
       ],
     },
     footer: {
@@ -223,6 +231,7 @@ export const UI_TRANSLATIONS = {
       defaultDownload: "Download APK",
       zoomTitle: "Click to enlarge",
       closePreview: "Close preview",
+      newBadgeTitle: "New (published less than 10 days ago)",
     },
     install: {
       eyebrow: "Quick guide",
@@ -321,6 +330,13 @@ export const UI_TRANSLATIONS = {
             "The 6-digit PIN and backup passwords cannot be recovered; the author is not responsible for data loss from forgotten credentials or missed/delayed OS expiration notifications.",
           ],
         },
+        {
+          title: "7. Notices & privacy for FDC Media Studio (Windows)",
+          paragraphs: [
+            'FDC Media Studio is distributed free "as is" (AS-IS), with no warranty of any kind. All video, audio, image, and metadata processing runs locally on your PC, with no uploads or accounts.',
+            "The app always creates new files while leaving originals intact; verify conversion, trim, filter, and cleanup results, and respect copyright or permissions for the media you process.",
+          ],
+        },
       ],
     },
     footer: {
@@ -372,6 +388,7 @@ export const UI_TRANSLATIONS = {
       defaultDownload: "Télécharger APK",
       zoomTitle: "Cliquer pour agrandir",
       closePreview: "Fermer l'aperçu",
+      newBadgeTitle: "Nouveau (publié il y a moins de 10 jours)",
     },
     install: {
       eyebrow: "Guide rapide",
@@ -470,6 +487,13 @@ export const UI_TRANSLATIONS = {
             "Le code PIN à 6 chiffres et les mots de passe de sauvegarde ne sont pas récupérables.",
           ],
         },
+        {
+          title: "7. Avertissements et confidentialité pour FDC Media Studio (Windows)",
+          paragraphs: [
+            'FDC Media Studio est distribué gratuitement « tel quel » (AS-IS), sans garantie. Tout le traitement vidéo, audio, image et métadonnées s\'effectue localement sur votre PC, sans envoi ni compte.',
+            "L'application crée toujours de nouveaux fichiers en laissant les originaux intacts ; vérifiez les résultats et respectez les droits d'auteur des médias traités.",
+          ],
+        },
       ],
     },
     footer: {
@@ -521,6 +545,7 @@ export const UI_TRANSLATIONS = {
       defaultDownload: "Descargar APK",
       zoomTitle: "Clic para ampliar",
       closePreview: "Cerrar vista previa",
+      newBadgeTitle: "Nuevo (publicado hace menos de 10 días)",
     },
     install: {
       eyebrow: "Guía rápida",
@@ -619,6 +644,13 @@ export const UI_TRANSLATIONS = {
             "El PIN de 6 dígitos y las contraseñas de respaldo no son recuperables.",
           ],
         },
+        {
+          title: "7. Avisos y privacidad para FDC Media Studio (Windows)",
+          paragraphs: [
+            'FDC Media Studio se distribuye gratis «tal cual» (AS-IS), sin garantías. Todo el procesamiento de vídeo, audio, imagen y metadatos ocurre en local en tu PC, sin subidas ni cuentas.',
+            "La aplicación crea siempre archivos nuevos dejando intactos los originales; revisa los resultados y respeta los derechos de autor del material que proceses.",
+          ],
+        },
       ],
     },
     footer: {
@@ -670,6 +702,7 @@ export const UI_TRANSLATIONS = {
       defaultDownload: "APK herunterladen",
       zoomTitle: "Zum Vergrößern klicken",
       closePreview: "Vorschau schließen",
+      newBadgeTitle: "Neu (vor weniger als 10 Tagen veröffentlicht)",
     },
     install: {
       eyebrow: "Kurzanleitung",
@@ -768,6 +801,13 @@ export const UI_TRANSLATIONS = {
             "6-stellige PIN und Backup-Passwörter sind nicht wiederherstellbar.",
           ],
         },
+        {
+          title: "7. Hinweise & Datenschutz für FDC Media Studio (Windows)",
+          paragraphs: [
+            'FDC Media Studio wird kostenlos „wie besehen“ (AS-IS) und ohne Gewährleistung bereitgestellt. Video-, Audio-, Bild- und Metadatenverarbeitung erfolgen lokal auf deinem PC ohne Uploads oder Konto.',
+            "Das Programm erstellt stets neue Dateien und lässt Originale unberührt; prüfe die Ergebnisse und beachte Urheberrechte bzw. Nutzungsrechte an den Medien.",
+          ],
+        },
       ],
     },
     footer: {
@@ -780,6 +820,96 @@ export const UI_TRANSLATIONS = {
 };
 
 export const APP_TRANSLATIONS = {
+  "fdc-media-studio": {
+    en: {
+      name: "FDC Media Studio for Windows",
+      status: "Stable",
+      updatedAt: "December 2026",
+      platformLabel: "Windows (Installer)",
+      downloadLabel: "Download Installer",
+      shortDescription:
+        "Free 100% local Windows video & audio suite: batch conversion, preset/target-MB compression, lossless trim & merge, video editing, graphical timeline editor, voice/music, audio cleanup, and extras.",
+      features: [
+        "Batch video/audio conversion (MP4, MKV, MOV, WEBM, MP3, FLAC, WAV...) with resolution & FPS options",
+        "Compression presets (WhatsApp, YouTube, Shorts) or target MB, plus lossless trim and merge",
+        "Video editing (rotate, crop 16:9/9:16/1:1/4:5/4:3, speed, stabilization) and graphical timeline editor",
+        "Voice/music overlay, audio cleanup (noise reduction, silence removal, fades), GIFs, subtitles, watermark & metadata",
+      ],
+      screenshotAlts: [
+        "FDC Media Studio 1.4.3: Convert tab with video/audio output formats and file preview",
+        "FDC Media Studio 1.4.3: Voice / Music and Video Edit screens with aspect-ratio cropping",
+        "FDC Media Studio 1.4.3: Audio (extraction, noise reduction, fades) and Extra (GIFs, subtitles, metadata) screens",
+      ],
+      legalNote:
+        "© 2026 FDC Sviluppo. Free AS-IS software with no warranty. All processing runs locally on your PC with no uploads or accounts; originals are preserved by always saving new files.",
+    },
+    fr: {
+      name: "FDC Media Studio pour Windows",
+      status: "Stable",
+      updatedAt: "Décembre 2026",
+      platformLabel: "Windows (Installateur)",
+      downloadLabel: "Télécharger l'installateur",
+      shortDescription:
+        "Suite vidéo et audio Windows 100 % locale : conversion par lot, compression, découpe/fusion, montage vidéo, éditeur graphique, voix/musique, nettoyage audio et outils extra.",
+      features: [
+        "Conversion vidéo/audio par lot (MP4, MKV, MOV, WEBM, MP3, FLAC, WAV...) avec choix résolution/FPS",
+        "Compression avec profils ou taille cible en Mo, découpe rapide sans perte et fusion",
+        "Édition vidéo (rotation, recadrage 16:9/9:16/1:1/4:5/4:3, stabilisation) et éditeur graphique",
+        "Voix/musique, nettoyage audio (réduction du bruit, silences, fondus), GIF, sous-titres, filigrane et métadonnées",
+      ],
+      screenshotAlts: [
+        "FDC Media Studio 1.4.3 : onglet Convertir avec formats de sortie et aperçu",
+        "FDC Media Studio 1.4.3 : écrans Voix / Musique et Modification vidéo avec recadrage",
+        "FDC Media Studio 1.4.3 : écrans Audio et Extra (GIF, sous-titres, métadonnées)",
+      ],
+      legalNote:
+        "© 2026 FDC Sviluppo. Logiciel gratuit AS-IS, sans garantie. Traitement 100 % local sans envoi en ligne ni compte ; les originaux restent intacts.",
+    },
+    es: {
+      name: "FDC Media Studio para Windows",
+      status: "Estable",
+      updatedAt: "Diciembre 2026",
+      platformLabel: "Windows (Instalador)",
+      downloadLabel: "Descargar instalador",
+      shortDescription:
+        "Suite gratuita de vídeo y audio para Windows 100 % local: conversión por lotes, compresión, corte/unión, edición de vídeo, editor gráfico, voz/música, limpieza de audio y extras.",
+      features: [
+        "Conversión por lotes (MP4, MKV, MOV, WEBM, MP3, FLAC, WAV...) con resolución y FPS",
+        "Perfiles de compresión o tamaño en MB, corte rápido sin pérdida y unión",
+        "Edición de vídeo (rotar, recortar 16:9/9:16/1:1/4:5/4:3, estabilización) y editor gráfico",
+        "Voz/música, limpieza de audio (ruido, silencios, fundidos), GIF, subtítulos, marca de agua y metadatos",
+      ],
+      screenshotAlts: [
+        "FDC Media Studio 1.4.3: pestaña Convertir con formatos y vista previa",
+        "FDC Media Studio 1.4.3: pantallas Voz / Música y Editar vídeo con recorte",
+        "FDC Media Studio 1.4.3: pantallas Audio y Extra (GIF, subtítulos, metadatos)",
+      ],
+      legalNote:
+        "© 2026 FDC Sviluppo. Software gratuito AS-IS, sin garantías. Procesamiento 100 % local sin subidas ni cuentas; siempre genera archivos nuevos.",
+    },
+    de: {
+      name: "FDC Media Studio für Windows",
+      status: "Stabil",
+      updatedAt: "Dezember 2026",
+      platformLabel: "Windows (Installer)",
+      downloadLabel: "Installer herunterladen",
+      shortDescription:
+        "Kostenlose 100 % lokale Windows-Suite für Video & Audio: Stapelkonvertierung, Komprimierung, Schneiden/Zusammenführen, Videobearbeitung, Grafik-Editor, Audio-Cleanup und Extras.",
+      features: [
+        "Stapelkonvertierung (MP4, MKV, MOV, WEBM, MP3, FLAC, WAV...) mit Auflösung & FPS",
+        "Komprimierungsprofile oder Ziel-MB, verlustfreies Schneiden und Zusammenfügen",
+        "Videobearbeitung (Drehen, Zuschneiden 16:9/9:16/1:1/4:5/4:3, Stabilisierung) & Timeline-Editor",
+        "Stimme/Musik, Audio-Cleanup (Rauschminderung, Stille, Blenden), GIF, Untertitel, Wasserzeichen & Metadaten",
+      ],
+      screenshotAlts: [
+        "FDC Media Studio 1.4.3: Tab Konvertieren mit Formaten und Vorschau",
+        "FDC Media Studio 1.4.3: Ansichten Stimme / Musik und Video bearbeiten",
+        "FDC Media Studio 1.4.3: Ansichten Audio und Extra (GIF, Untertitel, Metadaten)",
+      ],
+      legalNote:
+        "© 2026 FDC Sviluppo. Kostenlose AS-IS-Software ohne Gewährleistung. 100 % lokale Verarbeitung ohne Uploads oder Konto; Originale bleiben erhalten.",
+    },
+  },
   "fdc-wallet-android": {
     en: {
       name: "FDC Wallet for Android",

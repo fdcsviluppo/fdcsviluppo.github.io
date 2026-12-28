@@ -1,0 +1,12 @@
+{
+  "appId": "fdc-pdf-utility",
+  "version": "2.1.0",
+  "versionCode": 210,
+  "releaseDate": "2026-12-05",
+  "downloadUrl": "https://github.com/fdcsviluppo/FDC-PDF-Utility/releases/download/v2.1/FDC_PDF_Utility_Setup_2.1.exe",
+  "changelog": [
+    "Unione, divisione, compressione e conversione Word/immagini in locale",
+    "Protezione/sblocco password, numerazione pagine e OCR offline",
+    "Traduttore offline (IT/EN/FR/ES/RU) • Licenza GNU AGPL-3.0"
+  ]
+}

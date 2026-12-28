@@ -1,0 +1,12 @@
+{
+  "appId": "fdc-meteo-hub-windows",
+  "version": "1.0.0",
+  "versionCode": 100,
+  "releaseDate": "2026-12-13",
+  "downloadUrl": "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo_win_v.1.0/FDC_Meteo_Hub_Setup_v1.0.exe",
+  "changelog": [
+    "Edizione Windows con sintesi modelli, trend orario e grafici termici",
+    "Allerte Protezione Civile e radar meteo in tempo reale",
+    "Schede tematiche inclusa Nautica e preferiti rapidi"
+  ]
+}

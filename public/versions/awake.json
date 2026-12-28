@@ -1,0 +1,12 @@
+{
+  "appId": "fdc-awake",
+  "version": "1.0.0",
+  "versionCode": 100,
+  "releaseDate": "2026-11-28",
+  "downloadUrl": "https://github.com/fdcsviluppo/fdc-releases/releases/download/awake-v1.0.0/FDC_Awake_V1.0.exe",
+  "changelog": [
+    "Utility nella system tray per mantenere attivo PC e schermo",
+    "Passaggio rapido tra Attivo e In pausa",
+    "Finestra Info e Privacy con promemoria Win + L"
+  ]
+}

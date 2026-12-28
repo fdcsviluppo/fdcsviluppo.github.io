@@ -1,0 +1,12 @@
+{
+  "appId": "fdc-media-studio",
+  "version": "1.4.3",
+  "versionCode": 143,
+  "releaseDate": "2026-12-28",
+  "downloadUrl": "https://github.com/fdcsviluppo/fdc-releases/releases/download/media_studio_V1.4.3/FDC_Media_Studio_Setup_1.4.3.exe",
+  "changelog": [
+    "Suite Windows 100% locale per video e audio",
+    "Conversione in blocco, compressione con profili e taglio/unione",
+    "Modifica video, editor grafico con timeline, pulizia audio e strumenti extra"
+  ]
+}

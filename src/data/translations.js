@@ -74,6 +74,7 @@ export const UI_TRANSLATIONS = {
       zoomTitle: "Clicca per ingrandire",
       closePreview: "Chiudi anteprima",
       newBadgeTitle: "Novità (pubblicata da meno di 10 giorni)",
+      updateBadge: "Aggiornamento",
     },
     install: {
       eyebrow: "Guida rapida",
@@ -232,6 +233,7 @@ export const UI_TRANSLATIONS = {
       zoomTitle: "Click to enlarge",
       closePreview: "Close preview",
       newBadgeTitle: "New (published less than 10 days ago)",
+      updateBadge: "Update",
     },
     install: {
       eyebrow: "Quick guide",
@@ -389,6 +391,7 @@ export const UI_TRANSLATIONS = {
       zoomTitle: "Cliquer pour agrandir",
       closePreview: "Fermer l'aperçu",
       newBadgeTitle: "Nouveau (publié il y a moins de 10 jours)",
+      updateBadge: "Mise à jour",
     },
     install: {
       eyebrow: "Guide rapide",
@@ -546,6 +549,7 @@ export const UI_TRANSLATIONS = {
       zoomTitle: "Clic para ampliar",
       closePreview: "Cerrar vista previa",
       newBadgeTitle: "Nuevo (publicado hace menos de 10 días)",
+      updateBadge: "Actualización",
     },
     install: {
       eyebrow: "Guía rápida",
@@ -703,6 +707,7 @@ export const UI_TRANSLATIONS = {
       zoomTitle: "Zum Vergrößern klicken",
       closePreview: "Vorschau schließen",
       newBadgeTitle: "Neu (vor weniger als 10 Tagen veröffentlicht)",
+      updateBadge: "Update",
     },
     install: {
       eyebrow: "Kurzanleitung",

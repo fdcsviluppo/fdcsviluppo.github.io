@@ -19,7 +19,7 @@ export const APPS_CATALOG = [
     category: "windows",
     status: "Disponibile",
     version: "1.4.3",
-    updatedAt: "Dicembre 2026",
+    updatedAt: "2026-12-28",
     publishedAt: "2026-12-28",
     size: "24.90 MB",
     platformLabel: "Windows (Installer)",
@@ -48,6 +48,7 @@ export const APPS_CATALOG = [
     ],
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/media_studio_V1.4.3/FDC_Media_Studio_Setup_1.4.3.exe",
+    versionJsonUrl: "./versions/media-studio.json",
     legalNote:
       "© 2026 FDC Sviluppo. Programma gratuito fornito «così com'è» (AS-IS), senza garanzie di alcun tipo. L'elaborazione avviene interamente in locale sul tuo PC, senza caricamenti online né account; il programma crea sempre file nuovi lasciando intatti gli originali.",
   },
@@ -58,9 +59,9 @@ export const APPS_CATALOG = [
     iconAlt: "Icona di FDC Wallet",
     category: "android",
     status: "Disponibile",
-    version: "1.0",
-    updatedAt: "Dicembre 2026",
-    publishedAt: "Dicembre 2026",
+    version: "1.0.0",
+    updatedAt: "2026-12-19",
+    publishedAt: "2026-12-19",
     size: "80.5 MB",
     platformLabel: "Android (APK)",
     shortDescription:
@@ -87,6 +88,7 @@ export const APPS_CATALOG = [
     ],
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/wallet-v1.0.0/FDC_Wallet_V1.0.apk",
+    versionJsonUrl: "./versions/wallet.json",
     legalNote:
       "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), 100% locale e senza server esterni. Il PIN a 6 cifre e le password dei backup (.fdcw) non sono recuperabili; conserva sempre una copia di sicurezza dei documenti originali e l'autore non risponde di notifiche di scadenza mancate o ritardate dal dispositivo.",
   },
@@ -98,8 +100,8 @@ export const APPS_CATALOG = [
     category: "android",
     status: "Disponibile",
     version: "2.0.0",
-    updatedAt: "Dicembre 2026",
-    publishedAt: "Dicembre 2026",
+    updatedAt: "2026-12-10",
+    publishedAt: "2026-12-10",
     size: "4.16 MB",
     platformLabel: "Android (APK)",
     shortDescription:
@@ -138,8 +140,8 @@ export const APPS_CATALOG = [
     category: "windows",
     status: "Disponibile",
     version: "1.0.0",
-    updatedAt: "Dicembre 2026",
-    publishedAt: "Dicembre 2026",
+    updatedAt: "2026-12-13",
+    publishedAt: "2026-12-13",
     size: "95.4 MB",
     platformLabel: "Windows (Installer)",
     downloadLabel: "Scarica Installer",
@@ -167,6 +169,7 @@ export const APPS_CATALOG = [
     ],
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo_win_v.1.0/FDC_Meteo_Hub_Setup_v1.0.exe",
+    versionJsonUrl: "./versions/meteo-hub-win.json",
     legalNote:
       "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo, radar e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile, Windy). Non sostituiscono i bollettini ufficiali; l'autore non risponde di notifiche mancate o ritardate.",
   },
@@ -178,8 +181,8 @@ export const APPS_CATALOG = [
     category: "android",
     status: "Disponibile",
     version: "1.4.0",
-    updatedAt: "Dicembre 2026",
-    publishedAt: "Dicembre 2026",
+    updatedAt: "2026-12-14",
+    publishedAt: "2026-12-14",
     size: "7.38 MB",
     platformLabel: "Android (APK)",
     shortDescription:
@@ -218,8 +221,8 @@ export const APPS_CATALOG = [
     category: "windows",
     status: "Disponibile",
     version: "1.0.0",
-    updatedAt: "Novembre 2026",
-    publishedAt: "Novembre 2026",
+    updatedAt: "2026-11-28",
+    publishedAt: "2026-11-28",
     size: "29.26 MB",
     platformLabel: "Windows (.exe)",
     downloadLabel: "Scarica EXE",
@@ -247,6 +250,7 @@ export const APPS_CATALOG = [
     ],
     downloadUrl:
       "https://github.com/fdcsviluppo/fdc-releases/releases/download/awake-v1.0.0/FDC_Awake_V1.0.exe",
+    versionJsonUrl: "./versions/awake.json",
     legalNote:
       "© 2026 FDC Sviluppo. Utility gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. Se usata su un PC aziendale o di lavoro, attieniti sempre alle policy interne; per bloccare lo schermo quando ti allontani usa Win + L oppure metti l'app in pausa.",
   },
@@ -258,8 +262,8 @@ export const APPS_CATALOG = [
     category: "windows",
     status: "Disponibile",
     version: "2.1.0",
-    updatedAt: "Dicembre 2026",
-    publishedAt: "Dicembre 2026",
+    updatedAt: "2026-12-05",
+    publishedAt: "2026-12-05",
     size: "288 MB",
     platformLabel: "Windows (Installer)",
     downloadLabel: "Scarica Installer",
@@ -287,6 +291,7 @@ export const APPS_CATALOG = [
     ],
     downloadUrl:
       "https://github.com/fdcsviluppo/FDC-PDF-Utility/releases/download/v2.1/FDC_PDF_Utility_Setup_2.1.exe",
+    versionJsonUrl: "./versions/pdf-utility.json",
     legalNote:
       "© 2026 FDC Sviluppo. Programma gratuito distribuito «così com'è» (AS-IS), senza garanzie di alcun tipo, sotto licenza GNU AGPL-3.0; il codice sorgente è disponibile su https://github.com/fdcsviluppo/FDC-PDF-Utility. I file vengono elaborati localmente sul tuo PC; solo il traduttore scarica i modelli linguistici la prima volta che usi una coppia di lingue. Verifica sempre i risultati automatici (OCR, traduzioni, conversioni), conserva una copia degli originali e ricorda che le password dei PDF non sono recuperabili.",
   },

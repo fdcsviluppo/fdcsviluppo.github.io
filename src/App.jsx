@@ -38,17 +38,60 @@ import {
 
 const NEW_BADGE_DAYS = 10;
 
+function parseIsoDateUtc(value) {
+  if (!value) return null;
+  const match = String(value).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (
+    dt.getUTCFullYear() !== y ||
+    dt.getUTCMonth() !== m - 1 ||
+    dt.getUTCDate() !== d
+  ) {
+    return null;
+  }
+  return dt.getTime();
+}
+
+function formatReleaseDate(value, locale = "it-IT") {
+  const ts = parseIsoDateUtc(value);
+  if (ts === null) return value || "";
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(ts));
+  } catch {
+    return String(value);
+  }
+}
+
 function isNewRelease(publishedAt, days = NEW_BADGE_DAYS) {
-  if (!publishedAt) return false;
-  const parts = String(publishedAt).split("-").map(Number);
-  if (parts.length !== 3) return false;
-  const [y, m, d] = parts;
-  if (!y || !m || !d) return false;
-  const publishedUtc = Date.UTC(y, m - 1, d);
+  const publishedUtc = parseIsoDateUtc(publishedAt);
+  if (publishedUtc === null) return false;
   const now = new Date();
   const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const diffDays = (todayUtc - publishedUtc) / (1000 * 60 * 60 * 24);
   return diffDays >= 0 && diffDays <= days;
+}
+
+function compareSemver(a, b) {
+  const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const da = pa[i] ?? 0;
+    const db = pb[i] ?? 0;
+    if (da > db) return 1;
+    if (da < db) return -1;
+  }
+  return 0;
 }
 
 export default function App() {
@@ -59,6 +102,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [remoteVersions, setRemoteVersions] = useState({});
 
   const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.it;
 
@@ -70,6 +114,68 @@ export default function App() {
       // Ignora errori di accesso a localStorage
     }
   }, [lang, t.htmlLang]);
+
+  useEffect(() => {
+    let active = true;
+    const cacheKey = "fdc_remote_versions_v1";
+    try {
+      const cached = window.sessionStorage.getItem(cacheKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && typeof parsed === "object" && active) {
+          setRemoteVersions(parsed);
+        }
+      }
+    } catch {
+      // Ignora errori sessionStorage
+    }
+
+    const targets = APPS_CATALOG.filter((a) => a.versionJsonUrl);
+    if (!targets.length) return;
+
+    Promise.all(
+      targets.map(async (a) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3500);
+        try {
+          const res = await fetch(a.versionJsonUrl, {
+            cache: "no-cache",
+            signal: ctrl.signal,
+          });
+          if (!res.ok) return null;
+          const json = await res.json();
+          return [a.id, json];
+        } catch {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      })
+    ).then((entries) => {
+      if (!active) return;
+      const next = {};
+      for (const item of entries) {
+        if (item && item[0] && item[1]) {
+          next[item[0]] = item[1];
+        }
+      }
+      if (Object.keys(next).length) {
+        setRemoteVersions((prev) => {
+          const merged = { ...prev, ...next };
+          try {
+            window.sessionStorage.setItem(cacheKey, JSON.stringify(merged));
+          } catch {
+            // Ignora errori sessionStorage
+          }
+          return merged;
+        });
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const androidCount = APPS_CATALOG.filter((app) => app.category === "android").length;
   const windowsCount = APPS_CATALOG.filter((app) => app.category === "windows").length;
@@ -145,6 +251,41 @@ export default function App() {
           : "bg-slate-50 text-slate-900 selection:bg-sky-200"
       }`}
     >
+      <style>{`
+        @keyframes fdc-star-blink {
+          0%, 100% {
+            transform: scale(1);
+            filter: drop-shadow(0 0 0 rgba(250, 204, 21, 0));
+          }
+          50% {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.85));
+          }
+        }
+        .fdc-new-star {
+          animation: fdc-star-blink 1.4s ease-in-out infinite;
+          transform-origin: center;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fdc-new-star, .fdc-update-blink { animation: none; }
+        }
+        @keyframes fdc-update-pulse {
+          0%, 100% {
+            opacity: 1;
+            box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+          }
+          50% {
+            opacity: 0.62;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+          }
+        }
+        .fdc-update-blink {
+          animation: fdc-update-pulse 2s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fdc-update-blink { animation: none; }
+        }
+      `}</style>
       {/* NAVBAR */}
       <header
         className={`sticky top-0 z-40 border-b backdrop-blur-md ${
@@ -457,6 +598,19 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {filteredApps.map((app) => {
               const isWindowsApp = app.category === "windows";
+              const remote = remoteVersions[app.id];
+              const hasRemoteUpdate =
+                remote?.version && compareSemver(remote.version, app.version) > 0;
+              const effectiveVersion = hasRemoteUpdate ? remote.version : app.version;
+              const effectiveDownloadUrl =
+                hasRemoteUpdate && remote?.downloadUrl ? remote.downloadUrl : app.downloadUrl;
+              const rawDate =
+                (hasRemoteUpdate && remote?.releaseDate) ||
+                app.updatedAt ||
+                remote?.releaseDate ||
+                app.publishedAt ||
+                "";
+              const formattedDate = formatReleaseDate(rawDate, t.htmlLang || "it");
               return (
                 <article
                   key={app.id}
@@ -493,32 +647,48 @@ export default function App() {
                             getFallbackIcon(app)
                           )}
                         </div>
-                        <div className="min-w-0">
-                          <h3 className="text-lg font-bold leading-snug">{app.name}</h3>
-                          <div
-                            className={`flex flex-wrap items-center gap-1.5 mt-1 text-xs ${
-                              darkMode ? "text-slate-300" : "text-slate-600"
-                            }`}
-                          >
-                            <span
-                              className={`px-2 py-0.5 rounded-md border font-semibold ${
-                                darkMode
-                                  ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-                                  : "bg-emerald-100 text-emerald-900 border-emerald-300"
-                              }`}
-                            >
-                              {app.status}
-                            </span>
-                            <span>v{app.version}</span>
-                            <span>•</span>
-                            <span>{app.platformLabel}</span>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-lg font-bold leading-snug break-words">{app.name}</h3>
+                          <div className="mt-1 flex flex-col gap-1 text-xs">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={`px-2 py-0.5 rounded-md border font-semibold whitespace-nowrap ${
+                                  darkMode
+                                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                                    : "bg-emerald-100 text-emerald-900 border-emerald-300"
+                                }`}
+                              >
+                                {app.status}
+                              </span>
+                              <span
+                                className={`whitespace-nowrap font-medium ${
+                                  darkMode ? "text-slate-200" : "text-slate-700"
+                                }`}
+                              >
+                                v{effectiveVersion}
+                              </span>
+                              {hasRemoteUpdate && (
+                                <span
+                                  className={`fdc-update-blink px-1.5 py-0.5 rounded-md border font-semibold whitespace-nowrap ${
+                                    darkMode
+                                      ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                                      : "bg-sky-100 text-sky-900 border-sky-300"
+                                  }`}
+                                >
+                                  {t.appsSection?.updateBadge || "Aggiornamento"}
+                                </span>
+                              )}
+                            </div>
+                            <div className={darkMode ? "text-slate-300" : "text-slate-600"}>
+                              {app.platformLabel}
+                            </div>
                           </div>
                         </div>
                       </div>
 
-                      {isNewRelease(app.publishedAt) && (
+                      {isNewRelease(remote?.releaseDate || app.publishedAt) && (
                         <span
-                          className="relative inline-flex items-center justify-center w-12 h-12 shrink-0 select-none"
+                          className="fdc-new-star relative inline-flex items-center justify-center w-12 h-12 shrink-0 select-none"
                           title={t.appsSection?.newBadgeTitle || "Novità (pubblicata da meno di 10 giorni)"}
                           aria-label={t.appsSection?.newBadgeTitle || "Novità (pubblicata da meno di 10 giorni)"}
                         >
@@ -658,7 +828,7 @@ export default function App() {
                   >
                     <div className={`text-xs ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
                       <div>
-                        {t.appsSection.updatedLabel}: {app.updatedAt}
+                        {t.appsSection.updatedLabel}: {formattedDate}
                       </div>
                       <div>
                         {t.appsSection.sizeLabel}: {app.size}
@@ -666,7 +836,7 @@ export default function App() {
                     </div>
 
                     <a
-                      href={app.downloadUrl}
+                      href={effectiveDownloadUrl}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm transition shadow-xs shrink-0"
                     >
                       <Download className="w-4 h-4" />

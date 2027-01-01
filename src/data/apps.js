@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
   githubProfile: "https://github.com/fdcsviluppo",
   facebookUrl: "https://www.facebook.com/fdc.sviluppo/",
   youtubeUrl: "https://www.youtube.com/@fdcsviluppo",
+  redditUrl: "https://www.reddit.com/r/FDC_Sviluppo/",
   contactEmail: "fildek83@gmail.com",
 };
 

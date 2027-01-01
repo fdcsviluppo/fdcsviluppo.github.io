@@ -117,6 +117,7 @@ export const UI_TRANSLATIONS = {
       copyEmail: "Copia email",
       facebook: "Pagina Facebook",
       youtube: "Canale YouTube",
+      reddit: "Community Reddit",
     },
     support: {
       eyebrow: "Supporta il progetto",
@@ -186,8 +187,10 @@ export const UI_TRANSLATIONS = {
     footer: {
       rights: "Progetto amatoriale indipendente.",
       privacy: "Nessun cookie di profilazione • Nessuna pubblicità",
+      about:
+        "FDC Sviluppo nasce dalla passione per la programmazione e dalla volontà di creare strumenti realmente utili. Tutte le applicazioni vengono sviluppate nel tempo libero, distribuite gratuitamente e senza pubblicità. L'obiettivo è offrire software semplice, leggero e rispettoso della privacy degli utenti.",
       follow:
-        "Iscriviti alla pagina Facebook e segui il canale YouTube per non perdere le nuove uscite e gli aggiornamenti dei programmi.",
+        "Iscriviti alla pagina Facebook, segui il canale YouTube o entra su Reddit per non perdere le nuove uscite e gli aggiornamenti dei programmi.",
     },
   },
   en: {
@@ -275,6 +278,7 @@ export const UI_TRANSLATIONS = {
       copyEmail: "Copy email",
       facebook: "Facebook Page",
       youtube: "YouTube Channel",
+      reddit: "Reddit Community",
     },
     support: {
       eyebrow: "Support the project",
@@ -344,8 +348,10 @@ export const UI_TRANSLATIONS = {
     footer: {
       rights: "Independent hobbyist project.",
       privacy: "No profiling cookies • No ads",
+      about:
+        "FDC Sviluppo was born from a passion for programming and the desire to create truly useful tools. All applications are developed in my free time, distributed for free and without ads. The goal is to offer simple, lightweight, and privacy-respecting software.",
       follow:
-        "Follow the Facebook page and subscribe to the YouTube channel for new releases and app updates.",
+        "Follow the Facebook page, subscribe to the YouTube channel, or join Reddit for new releases and app updates.",
     },
   },
   fr: {
@@ -433,6 +439,7 @@ export const UI_TRANSLATIONS = {
       copyEmail: "Copier l'e-mail",
       facebook: "Page Facebook",
       youtube: "Chaîne YouTube",
+      reddit: "Communauté Reddit",
     },
     support: {
       eyebrow: "Soutenir le projet",
@@ -502,8 +509,10 @@ export const UI_TRANSLATIONS = {
     footer: {
       rights: "Projet amateur indépendant.",
       privacy: "Aucun cookie de profilage • Aucune publicité",
+      about:
+        "FDC Sviluppo est né d'une passion pour la programmation et de la volonté de créer des outils réellement utiles. Toutes les applications sont développées sur mon temps libre, distribuées gratuitement et sans publicité. L'objectif est d'offrir des logiciels simples, légers et respectueux de la vie privée des utilisateurs.",
       follow:
-        "Suivez la page Facebook et la chaîne YouTube pour les nouvelles sorties et mises à jour.",
+        "Suivez la page Facebook, la chaîne YouTube ou rejoignez Reddit pour les nouvelles sorties et mises à jour.",
     },
   },
   es: {
@@ -591,6 +600,7 @@ export const UI_TRANSLATIONS = {
       copyEmail: "Copiar correo",
       facebook: "Página de Facebook",
       youtube: "Canal de YouTube",
+      reddit: "Comunidad Reddit",
     },
     support: {
       eyebrow: "Apoyar el proyecto",
@@ -660,8 +670,10 @@ export const UI_TRANSLATIONS = {
     footer: {
       rights: "Proyecto aficionado independiente.",
       privacy: "Sin cookies de perfilado • Sin anuncios",
+      about:
+        "FDC Sviluppo nace de la pasión por la programación y de la voluntad de crear herramientas realmente útiles. Todas las aplicaciones se desarrollan en el tiempo libre, se distribuyen de forma gratuita y sin publicidad. El objetivo es ofrecer software sencillo, ligero y respetuoso con la privacidad de los usuarios.",
       follow:
-        "Sigue la página de Facebook y el canal de YouTube para novedades y actualizaciones.",
+        "Sigue la página de Facebook, el canal de YouTube o únete a Reddit para novedades y actualizaciones.",
     },
   },
   de: {
@@ -749,6 +761,7 @@ export const UI_TRANSLATIONS = {
       copyEmail: "E-Mail kopieren",
       facebook: "Facebook-Seite",
       youtube: "YouTube-Kanal",
+      reddit: "Reddit-Community",
     },
     support: {
       eyebrow: "Projekt unterstützen",
@@ -818,8 +831,10 @@ export const UI_TRANSLATIONS = {
     footer: {
       rights: "Unabhängiges Hobby-Projekt.",
       privacy: "Keine Profiling-Cookies • Keine Werbung",
+      about:
+        "FDC Sviluppo entstand aus der Leidenschaft für das Programmieren und dem Wunsch, wirklich nützliche Werkzeuge zu entwickeln. Alle Anwendungen werden in der Freizeit entwickelt, kostenlos und ohne Werbung bereitgestellt. Das Ziel ist es, einfache, schlanke und datenschutzfreundliche Software anzubieten.",
       follow:
-        "Folge der Facebook-Seite und dem YouTube-Kanal für neue Releases und Updates.",
+        "Folge der Facebook-Seite, dem YouTube-Kanal oder Reddit für neue Releases und Updates.",
     },
   },
 };

@@ -21,6 +21,7 @@ import {
   Sun,
   Moon,
   Mail,
+  MessageSquare,
   MessageSquarePlus,
   Copy,
   Check,
@@ -1027,6 +1028,23 @@ export default function App() {
                       <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
                     </a>
                   )}
+
+                  {SITE_CONFIG.redditUrl && (
+                    <a
+                      href={SITE_CONFIG.redditUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`sm:col-span-2 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border font-semibold text-sm transition ${
+                        darkMode
+                          ? "bg-slate-800/80 hover:bg-slate-800 text-orange-300 border-orange-500/35"
+                          : "bg-white hover:bg-orange-50 text-orange-900 border-orange-300"
+                      }`}
+                    >
+                      <MessageSquare className="w-4 h-4 shrink-0" />
+                      <span>{t.contact.reddit || "Reddit"}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -1174,6 +1192,16 @@ export default function App() {
             <p>{t.footer.privacy}</p>
           </div>
 
+          {t.footer.about && (
+            <div
+              className={`pt-3 border-t text-center sm:text-left leading-relaxed ${
+                darkMode ? "border-slate-800/80 text-slate-300" : "border-slate-200 text-slate-700"
+              }`}
+            >
+              <p>{t.footer.about}</p>
+            </div>
+          )}
+
           <div
             className={`pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left ${
               darkMode ? "border-slate-800/80" : "border-slate-200"
@@ -1205,6 +1233,19 @@ export default function App() {
                 >
                   <PlayCircle className="w-3.5 h-3.5" />
                   <span>YouTube</span>
+                </a>
+              )}
+              {SITE_CONFIG.redditUrl && (
+                <a
+                  href={SITE_CONFIG.redditUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 underline-offset-4 hover:underline ${
+                    darkMode ? "text-orange-300 hover:text-orange-200" : "text-orange-800 hover:text-orange-950"
+                  }`}
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Reddit</span>
                 </a>
               )}
             </div>

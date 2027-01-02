@@ -1016,19 +1016,19 @@ export const APP_TRANSLATIONS = {
         "© 2026 FDC Sviluppo. Kostenlose AS-IS-App, 100 % lokal. PIN und .fdcw-Passwörter sind nicht wiederherstellbar.",
     },
   },
-  "fdc-meteo-hub": {
+"fdc-meteo-hub": {
     en: {
       name: "FDC Meteo Hub for Android",
       status: "Available",
-      updatedAt: "December 2026",
+      updatedAt: "January 2027",
       platformLabel: "Android (APK)",
       shortDescription:
-        "Detailed weather forecasts with multi-model comparison, Civil Protection alerts, air quality, and astronomy data.",
+        "Detailed weather forecasts with animated sky box, feels-like temperature, short-term rain chart (4h in 15-min steps), 7-day forecast, new animated widget, and Civil Protection alerts.",
       features: [
-        "Direct comparison across high-resolution weather models",
-        "Civil Protection alerts and hazard monitoring",
-        "Air Quality Index (AQI), pollen, UV, and sun/moon phases",
-        "Bilingual interface (Italian / English) with zero ad banners",
+        "Animated weather scene (sun, moon, rain, snow, fog, lightning, wind) with sunrise/sunset colors",
+        "Feels-like temperature, 4-hour rain chart (15-min steps), 1h/3h hourly trend, and 7-day list",
+        "New animated widget with optional device-location tracking",
+        "Sudden-change notifications with custom thresholds, morning summary, and Civil Protection alerts",
       ],
       screenshotAlts: [
         "FDC Meteo Hub: main screen with current temperature, quick summary, and thermal chart",
@@ -1036,20 +1036,20 @@ export const APP_TRANSLATIONS = {
         "FDC Meteo Hub: upcoming days forecast, Civil Protection alert, and driving tips",
       ],
       legalNote:
-        "© 2026 FDC Sviluppo. Free AS-IS app with no warranty. Weather and alert data come from public third-party sources (e.g. Open-Meteo, Italian Civil Protection) and do not replace official bulletins; the author is not responsible for missed or delayed notifications.",
+        "© 2026 FDC Sviluppo. Free AS-IS app with no warranty. Weather and alert data come from public third-party sources (e.g. Open-Meteo, OpenWeather, Italian Civil Protection). Background location is read only if you enable the widget tracking option. Data do not replace official bulletins; the author is not responsible for missed or delayed notifications or widget updates.",
     },
     fr: {
       name: "FDC Meteo Hub pour Android",
       status: "Disponible",
-      updatedAt: "Décembre 2026",
+      updatedAt: "Janvier 2027",
       platformLabel: "Android (APK)",
       shortDescription:
-        "Prévisions détaillées avec comparaison multi-modèles, alertes Protection civile, qualité de l'air et astronomie.",
+        "Prévisions météo détaillées avec encadré animé, température ressentie, pluie à court terme (4h par pas de 15 min), prévisions 7 jours, nouveau widget animé et alertes Protection civile.",
       features: [
-        "Comparaison directe de modèles météo haute résolution",
-        "Suivi des alertes de la Protection civile",
-        "Indice qualité de l'air (IQA), pollens, UV et phases lunaires",
-        "Interface sans bannière publicitaire",
+        "Scène météo animée (soleil, lune, pluie, neige, brouillard, éclairs, vent) et couleurs aube/crépuscule",
+        "Température ressentie, graphique pluie 4h (pas 15 min), tendance 1h/3h et liste 7 jours",
+        "Nouveau widget animé avec option de suivi de la position",
+        "Notifications de changements brusques, résumé matinal et alertes Protection civile",
       ],
       screenshotAlts: [
         "FDC Meteo Hub : écran principal avec température actuelle, synthèse rapide et graphique thermique",
@@ -1057,20 +1057,20 @@ export const APP_TRANSLATIONS = {
         "FDC Meteo Hub : prévisions des prochains jours, alerte Protection civile et conseils de conduite",
       ],
       legalNote:
-        "© 2026 FDC Sviluppo. Application gratuite AS-IS, sans garantie. Les données météo et d'alerte proviennent de sources publiques tierces (ex. Open-Meteo, Protection civile italienne) et ne remplacent pas les bulletins officiels.",
+        "© 2026 FDC Sviluppo. Application gratuite AS-IS, sans garantie. Les données météo proviennent de sources publiques tierces (ex. Open-Meteo, OpenWeather, Protection civile italienne). La position en arrière-plan n'est lue que si l'option du widget est activée.",
     },
     es: {
       name: "FDC Meteo Hub para Android",
       status: "Disponible",
-      updatedAt: "Diciembre 2026",
+      updatedAt: "Enero 2027",
       platformLabel: "Android (APK)",
       shortDescription:
-        "Pronósticos detallados con comparación multimodelo, avisos de Protección Civil, calidad del aire y astronomía.",
+        "Pronósticos detallados con recuadro animado, sensación térmica, lluvia a corto plazo (4h en pasos de 15 min), previsión de 7 días, nuevo widget animado y avisos de Protección Civil.",
       features: [
-        "Comparación directa entre modelos meteorológicos",
-        "Seguimiento de alertas de Protección Civil",
-        "Calidad del aire (AQI), polen, UV y fases lunares",
-        "Interfaz sin banners publicitarios",
+        "Escena meteorológica animada (sol, luna, lluvia, nieve, niebla, rayos, viento) y colores de amanecer/atardecer",
+        "Sensación térmica, gráfico de lluvia 4h (15 min), tendencia 1h/3h y lista de 7 días",
+        "Nuevo widget animado con opción para seguir la ubicación del dispositivo",
+        "Notificaciones de cambios bruscos con umbrales, resumen matinal y alertas de Protección Civil",
       ],
       screenshotAlts: [
         "FDC Meteo Hub: pantalla principal con temperatura actual, resumen rápido y gráfico térmico",
@@ -1078,20 +1078,20 @@ export const APP_TRANSLATIONS = {
         "FDC Meteo Hub: pronóstico de próximos días, aviso de Protección Civil y consejos de conducción",
       ],
       legalNote:
-        "© 2026 FDC Sviluppo. App gratuita AS-IS, sin garantías. Los datos meteorológicos y de avisos proceden de fuentes públicas externas (p. ej. Open-Meteo, Protección Civil italiana) y no sustituyen los boletines oficiales.",
+        "© 2026 FDC Sviluppo. App gratuita AS-IS, sin garantías. Los datos meteorológicos proceden de fuentes públicas externas (p. ej. Open-Meteo, OpenWeather, Protección Civil italiana). La ubicación en segundo plano solo se lee si activas la opción del widget.",
     },
     de: {
       name: "FDC Meteo Hub für Android",
       status: "Verfügbar",
-      updatedAt: "Dezember 2026",
+      updatedAt: "Januar 2027",
       platformLabel: "Android (APK)",
       shortDescription:
-        "Detaillierte Wettervorhersagen mit Modellvergleich, Zivilschutz-Warnungen, Luftqualität und Astronomie.",
+        "Detaillierte Wettervorhersagen mit animierter Szene, gefühlter Temperatur, Kurzfrist-Regen (4h in 15-Min.-Schritten), 7-Tage-Vorschau, neuem Widget und Zivilschutz-Warnungen.",
       features: [
-        "Direkter Vergleich hochauflösender Wettermodelle",
-        "Überwachung von Zivilschutz-Warnungen",
-        "Luftqualität (AQI), Pollen, UV und Mond-/Sonnenphasen",
-        "Oberfläche ohne Werbebanner",
+        "Animierte Wetterszene (Sonne, Mond, Regen, Schnee, Nebel, Blitze, Wind) mit Morgen-/Abendrot",
+        "Gefühlte Temperatur, 4h-Regengrafik (15 Min.), 1h/3h-Trend und 7-Tage-Übersicht",
+        "Neues animiertes Widget mit optionaler Standortverfolgung",
+        "Warnungen bei Wetterumschwung mit Schwellenwerten, Morgenzusammenfassung und Zivilschutz-Meldungen",
       ],
       screenshotAlts: [
         "FDC Meteo Hub: Hauptbildschirm mit aktueller Temperatur, Kurzübersicht und Temperaturgrafik",
@@ -1099,7 +1099,7 @@ export const APP_TRANSLATIONS = {
         "FDC Meteo Hub: Mehrtagesvorhersage, Zivilschutz-Warnung und Fahrtipps",
       ],
       legalNote:
-        "© 2026 FDC Sviluppo. Kostenlose AS-IS-App ohne Gewährleistung. Wetter- und Warnmeldungen stammen aus öffentlichen Drittquellen (z. B. Open-Meteo, Zivilschutz) und ersetzen keine amtlichen Bulletins.",
+        "© 2026 FDC Sviluppo. Kostenlose AS-IS-App ohne Gewährleistung. Wetterdaten stammen aus öffentlichen Drittquellen (z. B. Open-Meteo, OpenWeather, Zivilschutz). Der Hintergrundstandort wird nur bei aktivierter Widget-Option gelesen.",
     },
   },
   "fdc-meteo-hub-windows": {

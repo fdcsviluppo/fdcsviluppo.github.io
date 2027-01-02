@@ -93,25 +93,25 @@ export const APPS_CATALOG = [
     legalNote:
       "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), 100% locale e senza server esterni. Il PIN a 6 cifre e le password dei backup (.fdcw) non sono recuperabili; conserva sempre una copia di sicurezza dei documenti originali e l'autore non risponde di notifiche di scadenza mancate o ritardate dal dispositivo.",
   },
-  {
+{
     id: "fdc-meteo-hub",
     name: "FDC Meteo Hub per Android",
     iconUrl: "./fdc-meteo-hub.png",
     iconAlt: "Icona di FDC Meteo Hub",
     category: "android",
     status: "Disponibile",
-    version: "2.0.0",
-    updatedAt: "2026-12-10",
-    publishedAt: "2026-12-10",
-    size: "4.16 MB",
+    version: "2.1.0",
+    updatedAt: "2027-01-02",
+    publishedAt: "2027-01-02",
+    size: "4.58 MB",
     platformLabel: "Android (APK)",
     shortDescription:
-      "Previsioni meteorologiche dettagliate con confronto multi-modello, bollettini di criticità della Protezione Civile, qualità dell'aria e dati astronomici.",
+      "Previsioni meteorologiche dettagliate con riquadro animato, temperatura percepita, pioggia a breve termine (4 ore a step di 15 minuti), previsione 7 giorni, nuovo widget animato e allerte della Protezione Civile.",
     features: [
-      "Confronto diretto tra diversi modelli meteorologici ad alta risoluzione",
-      "Monitoraggio allerte e criticità del Dipartimento della Protezione Civile",
-      "Indice qualità dell'aria (AQI), pollini, UV e fasi lunari/solari",
-      "Interfaccia bilingue (Italiano / Inglese) senza banner pubblicitari",
+      "Riquadro meteo animato (sole, luna, pioggia, neve, nebbia, lampi, vento) e colori alba/tramonto",
+      "Temperatura percepita, grafico pioggia a 4 ore (step 15 min), trend orario 1h/3h e lista 7 giorni",
+      "Nuovo widget animato personalizzabile e opzione per seguire la posizione del dispositivo",
+      "Notifiche cambi repentini con soglie regolabili, riepilogo del mattino e allerte Protezione Civile",
     ],
     screenshots: [
       {
@@ -128,10 +128,10 @@ export const APPS_CATALOG = [
       },
     ],
     downloadUrl:
-      "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v2.0.0/FDC_Meteo_Hub_V2.0.apk",
+      "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v2.1.0/FDC.Meteo.Hub.V.2.1.0.apk",
     versionJsonUrl: "./versions/meteo-hub.json",
     legalNote:
-      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, Dipartimento della Protezione Civile). Non sostituiscono i bollettini ufficiali; l'autore non risponde di notifiche mancate, ritardate o bloccate da OS, risparmio energetico o rete.",
+      "© 2026 FDC Sviluppo. Applicazione gratuita fornita «così com'è» (AS-IS), senza garanzie di alcun tipo. I dati meteo e di criticità provengono da fonti pubbliche terze (es. Open-Meteo, OpenWeather, Dipartimento della Protezione Civile). La posizione in background viene letta solo se attivi l'opzione dedicata del widget. I dati non sostituiscono i bollettini ufficiali; l'autore non risponde di notifiche o aggiornamenti widget mancati o ritardati da OS, risparmio energetico o rete.",
   },
   {
     id: "fdc-meteo-hub-windows",

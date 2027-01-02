@@ -1,12 +1,12 @@
 {
   "appId": "fdc-meteo-hub",
-  "version": "2.0.0",
-  "versionCode": 200,
-  "releaseDate": "2026-12-10",
-  "downloadUrl": "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v2.0.0/FDC_Meteo_Hub_V2.0.apk",
+  "version": "2.1.0",
+  "versionCode": 20100,
+  "releaseDate": "2027-01-02",
+  "downloadUrl": "https://github.com/fdcsviluppo/fdc-releases/releases/download/meteo-v2.1.0/FDC.Meteo.Hub.V.2.1.0.apk",
   "changelog": [
-    "Aggiornamento alla versione 2.0.0",
-    "Confronto multi-modello e allerte Protezione Civile",
-    "Qualità dell'aria, radar meteo e dati astronomici"
+    "Riquadro animato meteo, colori alba/tramonto e intestazione compatta",
+    "Temperatura percepita, previsione 7 giorni, trend orario e pioggia a 4 ore (step 15 min)",
+    "Nuovo widget animato con opzione posizione (solo se attiva), notifiche soglie e riepilogo mattino"
   ]
 }
